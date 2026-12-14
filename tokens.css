@@ -1,0 +1,358 @@
+:root {
+  /* 中性色阶用于维护调色，组件通过语义变量消费。 */
+  --ui-neutral-0: #FFFFFF;
+  --ui-neutral-50: #F7F7F8;
+  --ui-neutral-100: #E9E8EB;
+  --ui-neutral-200: #D7D5DA;
+  --ui-neutral-400: #AAA6B4;
+  --ui-neutral-500: #888190;
+  --ui-neutral-600: #6F6579;
+  --ui-neutral-700: #625A6B;
+  --ui-neutral-800: #24252E;
+  --ui-neutral-850: #252129;
+  --ui-neutral-900: #14151A;
+  --ui-neutral-950: #08060C;
+
+
+  --ui-text-primary: var(--ui-neutral-850);
+  --ui-text-secondary: var(--ui-neutral-700);
+  --ui-text-tertiary: var(--ui-neutral-600);
+  --ui-text-inverse: var(--ui-bg-surface);
+  --ui-text-on-danger: var(--ui-neutral-0); /* 危险实底上的文字 */
+  --ui-text-disabled: var(--ui-neutral-500);
+  --ui-syntax-keyword: #673A91;
+  --ui-syntax-string: #226044;
+  --ui-syntax-value: #8D410D;
+  --ui-syntax-name: #215689;
+
+  /* ---------- 背景（背景差扁平：层次靠底色深浅） ---------- */
+  --ui-bg-canvas: var(--ui-neutral-50);   /* 页面底 */
+  --ui-bg-surface: var(--ui-neutral-0);
+  --ui-bg-raised: var(--ui-neutral-0);   /* 浮起内容（配 shadow-overlay） */
+  --ui-bg-field: var(--ui-neutral-100);    /* 输入位底（无边框输入的可见性来源） */
+  --ui-bg-hover: #F4F2F6;    /* 中性悬停 */
+  --ui-bg-selected: var(--ui-bg-field);
+  --ui-bg-disabled: #F1F0F2;
+  --ui-bg-field-focus: #E2E0E7; /* 输入位聚焦加深 */
+  --ui-bg-overlay: var(--ui-neutral-0);  /* 浮层底 */
+  --ui-bg-mask: rgba(37, 33, 41, 0.42);
+
+  /* ---------- 边界（描边仅作结构分隔，不承担输入/区域划分） ---------- */
+  --ui-border: #E7E5E8;
+  --ui-border-strong: var(--ui-neutral-200);
+  --ui-border-w: 1px;
+  --ui-hairline: 1px;
+
+  --ui-color-primary: var(--ui-text-primary);
+  --ui-color-primary-hover: var(--ui-text-secondary);
+  --ui-color-primary-active: var(--ui-text-primary);
+
+  --ui-success-text: #25744F;
+  --ui-success-bg: #EBF7F1;
+  --ui-success-solid: #2D8059;
+  --ui-warn-text: #845514;
+  --ui-warn-bg: #FAF3E8;
+  --ui-warn-solid: #A16E21;
+  --ui-danger-text: #B12F3E;
+  --ui-danger-bg: #FBF1F2;
+  --ui-danger-hover: var(--ui-danger-bg);
+  --ui-danger-active: #F8E5E8;
+  --ui-danger-solid: #BD3243;
+
+  /* ---------- 分类（类型标识色板：仅类型徽章，须配非颜色冗余编码；不得借状态色伪装类别） ---------- */
+  --ui-cat-blue-text: #2D5FA8;
+  --ui-cat-blue-bg: #E9F0F8;
+  --ui-cat-teal-text: #166E6A;
+  --ui-cat-teal-bg: #E6F2F1;
+  --ui-cat-pink-text: #A63A6E;
+  --ui-cat-pink-bg: #F8ECF2;
+
+  /* ---------- 焦点 ---------- */
+  /* 内环用于容器焦点反馈；半透明色用于加载和进度指示。 */
+  --ui-focus-width: 1px;
+  --ui-focus-ring: inset 0 0 0 var(--ui-focus-width) var(--ui-color-primary);
+  --ui-focus-ring-color: rgba(37, 33, 41, 0.38);
+
+  /* ---------- 间距（4/8 网格，7 档） ---------- */
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 24px;
+  --ui-space-6: 32px;
+  --ui-space-7: 48px;
+
+  /* ---------- 圆角（小圆角严谨，5 档含 full） ---------- */
+  --ui-radius-xs: 2px;
+  --ui-radius-sm: 4px;
+  --ui-radius-md: 6px;
+  --ui-radius-lg: 8px;
+  --ui-radius-full: 999px;
+  --ui-radius-message: calc(var(--ui-radius-lg) * 1.5);
+  --ui-radius-composer: calc(var(--ui-radius-lg) * 2);
+
+  /* ---------- 阴影（仅浮层，区块层级靠背景差） ---------- */
+  --ui-shadow-overlay: 0 2px 8px rgba(37, 33, 41, 0.08), 0 8px 24px rgba(37, 33, 41, 0.10);
+  --ui-shadow-float: 0 4px 12px rgba(37, 33, 41, 0.10), 0 16px 48px rgba(37, 33, 41, 0.14);
+
+  /* ---------- 层级（导航 < 下拉 < 遮罩 < 模态 < 通知） ---------- */
+  --ui-z-nav: 100;
+  --ui-z-dropdown: 300;
+  --ui-z-mask: 400;
+  --ui-z-modal: 500;
+  --ui-z-toast: 600;
+
+  /* ---------- 动效（克制微动） ---------- */
+  --ui-dur-fast: 120ms;
+  --ui-dur-base: 180ms;
+  --ui-dur-slow: 220ms;
+  --ui-ease-out: cubic-bezier(0.2, 0, 0.2, 1);
+  --ui-ease-inout: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---------- 控件与图标尺寸 ---------- */
+  --ui-size-compact: 28px;
+  --ui-size-default: 34px;
+  --ui-size-large: 42px;
+  --ui-size-touch: 44px;
+  --ui-size-icon-sm: 16px;
+  --ui-size-icon-md: 20px;
+  --ui-size-icon-lg: 24px;
+
+  /* ---------- 字体 ---------- */
+  --ui-font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  --ui-font-mono: "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, "Courier New", monospace;
+  --ui-fs-xs: 12px;
+  --ui-fs-sm: 13px;
+  --ui-fs-md: 14px;
+  --ui-fs-lg: 16px;
+  --ui-fs-xl: 20px;
+  --ui-fs-xxl: 24px;
+  --ui-lh-tight: 1.35;
+  --ui-lh-normal: 1.6;
+
+  /* ---------- 滚动条 ---------- */
+  --ui-scrollbar-size: 10px;
+  --ui-scrollbar-thumb: #D3D0DA;
+  --ui-scrollbar-thumb-hover: #B9B4C2;
+  --ui-scrollbar-track: transparent;
+
+  color-scheme: light;
+}
+
+/* ---------- 深色主题（同名映射，组件无感切换） ---------- */
+:root[data-theme="dark"] {
+  --ui-text-primary: #F1EEF4;
+  --ui-text-secondary: #CDC9D6;
+  --ui-text-tertiary: #B7B4C2;
+  --ui-text-inverse: var(--ui-bg-surface);
+  --ui-text-on-danger: var(--ui-neutral-0);
+  --ui-text-disabled: var(--ui-neutral-400);
+  --ui-syntax-keyword: #E2BBFF;
+  --ui-syntax-string: #9DDAB6;
+  --ui-syntax-value: #FFC38F;
+  --ui-syntax-name: #A7D3FF;
+
+  --ui-bg-canvas: var(--ui-neutral-900);
+  --ui-bg-surface: var(--ui-neutral-800);
+  --ui-bg-raised: #26212B;
+  --ui-bg-field: #3C3E4A;
+  --ui-bg-hover: #3D3F4B;
+  --ui-bg-selected: #414459;
+  --ui-bg-disabled: #2D2F39;
+  --ui-bg-field-focus: #484A58;
+  --ui-bg-overlay: #343641;
+  --ui-bg-mask: rgba(8, 6, 12, 0.62);
+
+  --ui-border: #515462;
+  --ui-border-strong: #696D7D;
+
+  --ui-color-primary: var(--ui-text-primary);
+  --ui-color-primary-hover: var(--ui-text-secondary);
+  --ui-color-primary-active: var(--ui-text-primary);
+
+  --ui-success-text: #86CBA8;
+  --ui-success-bg: #244234;
+  --ui-success-solid: #327B59;
+  --ui-warn-text: #DAB981;
+  --ui-warn-bg: #433723;
+  --ui-warn-solid: #C2872E;
+  --ui-danger-text: #E68994;
+  --ui-danger-bg: #482327;
+  --ui-danger-hover: #4B3039;
+  --ui-danger-active: #502F39;
+  --ui-danger-solid: #BF404F;
+
+  --ui-cat-blue-text: #93B8DF;
+  --ui-cat-blue-bg: #223649;
+  --ui-cat-teal-text: #7FC9C1;
+  --ui-cat-teal-bg: #1E3A38;
+  --ui-cat-pink-text: #DBA0BF;
+  --ui-cat-pink-bg: #3C2833;
+
+  --ui-focus-ring: inset 0 0 0 var(--ui-focus-width) var(--ui-color-primary);
+  --ui-focus-ring-color: rgba(241, 238, 244, 0.42);
+
+  --ui-shadow-overlay: 0 2px 8px rgba(0, 0, 0, 0.40), 0 8px 24px rgba(0, 0, 0, 0.45);
+  --ui-shadow-float: 0 4px 12px rgba(0, 0, 0, 0.50), 0 16px 48px rgba(0, 0, 0, 0.55);
+
+  --ui-scrollbar-thumb: #454050;
+  --ui-scrollbar-thumb-hover: #5A5468;
+
+  color-scheme: dark;
+}
+
+/* ============================================================
+   全局重置（页面不另写）
+   ============================================================ */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body { margin: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--ui-bg-canvas);
+  color: var(--ui-text-primary);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-fs-md);
+  line-height: var(--ui-lh-normal);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 600;
+  line-height: var(--ui-lh-tight);
+}
+
+p, figure, blockquote { margin: 0; }
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a { color: inherit; text-decoration: none; }
+
+img, svg, video { display: block; max-width: 100%; }
+
+button, input, textarea, select {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+button, [role="button"] { font-weight: 400; }
+button { cursor: pointer; user-select: none; }
+button:disabled { cursor: not-allowed; }
+
+textarea { resize: vertical; }
+
+fieldset { margin: 0; padding: 0; border: 0; }
+
+table { border-collapse: collapse; border-spacing: 0; }
+
+/* hidden 属性优先于组件 display 声明，开合态不被静默覆盖 */
+[hidden] { display: none !important; }
+
+::placeholder { color: var(--ui-text-tertiary); opacity: 1; }
+
+:focus-visible {
+  outline: var(--ui-focus-width) solid var(--ui-color-primary);
+  outline-offset: calc(-1 * var(--ui-focus-width));
+}
+
+/* 正文阅读样式恢复（.prose 内列表/引用/链接保留语义线索；ul 不显示圆点符号，靠缩进呈现层级，ol 保留序号） */
+.prose p { margin: 0 0 var(--ui-space-3); }
+.prose ul { list-style: none; padding-left: 1.5em; margin: 0 0 var(--ui-space-3); }
+.prose ol { list-style: decimal; padding-left: 1.5em; margin: 0 0 var(--ui-space-3); }
+.prose li { margin: 0 0 var(--ui-space-1); }
+.prose a {
+  color: var(--ui-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose blockquote {
+  margin: 0 0 var(--ui-space-3);
+  padding: var(--ui-space-2) var(--ui-space-4);
+  color: var(--ui-text-secondary);
+  background: var(--ui-bg-hover);
+  border-radius: var(--ui-radius-md);
+}
+.prose code {
+  font-family: var(--ui-font-mono);
+  font-size: var(--ui-fs-sm);
+  background: var(--ui-bg-field);
+  border-radius: var(--ui-radius-xs);
+  padding: 1px 4px;
+}
+.prose pre {
+  margin: 0 0 var(--ui-space-3);
+  padding: var(--ui-space-2) var(--ui-space-3);
+  background: var(--ui-bg-field);
+  border-radius: var(--ui-radius-sm);
+  overflow-x: auto;
+  font-family: var(--ui-font-mono);
+  font-size: var(--ui-fs-sm);
+  line-height: var(--ui-lh-normal);
+}
+.prose pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* 屏幕阅读器专用 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 滚动条（WebKit 主引擎；标准属性仅兜底 Firefox） ---------- */
+::-webkit-scrollbar {
+  width: var(--ui-scrollbar-size);
+  height: var(--ui-scrollbar-size);
+}
+::-webkit-scrollbar-track { background: var(--ui-scrollbar-track); }
+::-webkit-scrollbar-thumb {
+  background: var(--ui-scrollbar-thumb);
+  border-radius: var(--ui-radius-full);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--ui-scrollbar-thumb-hover); border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ui-scrollbar-thumb) transparent;
+  }
+}
+
+/* ---------- 减少动态效果：去掉非必要位移，状态瞬时呈现 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

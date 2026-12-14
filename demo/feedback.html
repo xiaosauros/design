@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>反馈 · 组件示例</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="./demo.css">
+<script src="./theme.js" defer></script>
+<style>
+.row{display:flex;flex-wrap:wrap;gap:var(--ui-space-3);align-items:center;}
+.ico{width:var(--ui-size-icon-md);height:var(--ui-size-icon-md);flex:none;}
+.ico-sm{width:var(--ui-size-icon-sm);height:var(--ui-size-icon-sm);flex:none;}
+/* Toast —— 统一手法：中性容器 + 行首状态色图标 + 状态文字 */
+.toast{display:flex;align-items:center;gap:var(--ui-space-3);width:320px;max-width:calc(100vw - 48px);background:var(--ui-bg-overlay);border-radius:var(--ui-radius-md);box-shadow:var(--ui-shadow-float);padding:var(--ui-space-3) var(--ui-space-4);}
+.toast.ok .t-ico{color:var(--ui-success-text);}
+.toast.err .t-ico{color:var(--ui-danger-text);}
+.toast strong{display:block;font-size:var(--ui-fs-sm);font-weight:500;}
+.toast>div{flex:1;min-width:0;}
+.static-toasts .toast{width:auto;max-width:100%;}
+.toast span{font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);}
+.toast .x{margin-left:auto;width:var(--ui-size-compact);height:var(--ui-size-compact);border-radius:var(--ui-radius-sm);display:flex;align-items:center;justify-content:center;color:var(--ui-text-tertiary);flex:none;}
+.toast .x:hover{background:var(--ui-bg-hover);color:var(--ui-text-primary);}
+#toasts{position:fixed;bottom:var(--ui-space-4);right:var(--ui-space-4);z-index:var(--ui-z-toast);display:flex;flex-direction:column;gap:var(--ui-space-2);}
+.static-toasts{display:flex;flex-direction:column;gap:var(--ui-space-2);background:var(--ui-bg-canvas);border-radius:var(--ui-radius-md);padding:var(--ui-space-4);align-items:flex-start;}
+/* 进度 */
+.prog{display:flex;align-items:center;gap:var(--ui-space-3);max-width:420px;}
+.bar{flex:1;height:6px;border-radius:var(--ui-radius-full);background:var(--ui-bg-field);overflow:hidden;}
+.bar i{display:block;height:100%;background:var(--ui-color-primary);border-radius:var(--ui-radius-full);transition:width 0s;}
+.bar .indet{width:40%;border-radius:var(--ui-radius-full);background:var(--ui-focus-ring-color);animation:slide 1.4s var(--ui-ease-inout) infinite;}
+@keyframes slide{0%{transform:translateX(-100%);}100%{transform:translateX(350%);}}
+.pnum{font-family:var(--ui-font-mono);font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);min-width:44px;text-align:right;}
+/* 提示条 */
+.alert{display:flex;align-items:flex-start;gap:var(--ui-space-3);border-radius:var(--ui-radius-md);padding:var(--ui-space-3) var(--ui-space-4);font-size:var(--ui-fs-sm);}
+.alert .t-ico{flex:none;margin-top:1px;}
+.alert strong{font-weight:500;}
+.alert span{color:inherit;opacity:1;}
+.alert .x{margin-left:auto;width:var(--ui-size-compact);height:var(--ui-size-compact);border-radius:var(--ui-radius-sm);display:flex;align-items:center;justify-content:center;color:inherit;flex:none;}
+.alert .x:hover{background:var(--ui-bg-surface);}
+.alert.ok{background:var(--ui-success-bg);color:var(--ui-success-text);}
+.alert.warn{background:var(--ui-warn-bg);color:var(--ui-warn-text);}
+.alert.err{background:var(--ui-danger-bg);color:var(--ui-danger-text);}
+.alerts{display:flex;flex-direction:column;gap:var(--ui-space-3);max-width:560px;}
+/* Spinner */
+.spin{color:var(--ui-color-primary);animation:spin .8s linear infinite;flex:none;}
+.btn .spin{color:currentColor;}
+.spin.sm{width:16px;height:16px;}
+.spin.lg{width:24px;height:24px;}
+.spin .trk{fill:none;stroke:var(--ui-focus-ring-color);stroke-width:3;}
+.spin .arc{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:42 57;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.spinrow{display:flex;align-items:center;gap:var(--ui-space-3);font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);}
+.pagebusy{display:flex;flex-direction:column;align-items:center;gap:var(--ui-space-3);background:var(--ui-bg-canvas);border-radius:var(--ui-radius-md);padding:var(--ui-space-6);font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);}
+</style>
+</head>
+<body>
+<header class="demo-top">
+  <h1>反馈</h1>
+  <a href="./index.html">返回目录</a>
+  <a href="../DESIGN.md">设计规范</a>
+  <a href="../UI-BASELINE.md">对照卡</a>
+  <div class="theme-switch" role="group" aria-label="主题切换">
+    <button type="button" data-t="light" aria-pressed="true">浅色</button>
+    <button type="button" data-t="dark" aria-pressed="false">深色</button>
+    <button type="button" data-t="system" aria-pressed="false">系统</button>
+  </div>
+</header>
+<main class="demo-main">
+  <p class="demo-notice">设计演示，使用示例数据</p>
+
+  <section class="demo-section">
+    <h2>Toast</h2>
+    <div class="row" style="margin-bottom:var(--ui-space-4);">
+      <button type="button" class="btn btn-primary" id="toastOkBtn">触发成功 Toast</button>
+      <button type="button" class="btn btn-secondary" id="toastErrBtn">触发失败 Toast</button>
+    </div>
+    <div class="static-toasts" role="list" aria-label="Toast 常驻实例">
+      <div class="toast ok" role="listitem">
+        <svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>
+        <div><strong>周报已导出</strong><span>Markdown 文件在「任务 → 导出记录」里</span></div>
+        <button type="button" class="x" aria-label="关闭通知"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="toast err" role="listitem">
+        <svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>
+        <div><strong>发送失败</strong><span>网络中断——点击重试或检查连接</span></div>
+        <button type="button" class="x" aria-label="关闭通知"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>进度</h2>
+    <div style="display:flex;flex-direction:column;gap:var(--ui-space-4);">
+      <div class="prog">
+        <div class="bar" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="导出进度"><i style="width:64%;"></i></div>
+        <span class="pnum">64%</span>
+      </div>
+      <div class="prog">
+        <div class="bar" role="progressbar" aria-label="正在整理上下文"><i class="indet"></i></div>
+        <span class="pnum" style="min-width:96px;">整理中…</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>提示条</h2>
+    <div class="alerts">
+      <div class="alert ok">
+        <svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>
+        <span><strong>已保存。</strong>设置将在下一个新会话生效。</span>
+        <button type="button" class="x" aria-label="关闭提示"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="alert warn">
+        <svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5 21 19.5H3L12 4.5z"/><path d="M12 10v4"/><path d="M12 16.75v.01"/></svg>
+        <span><strong>会话接近上下文上限。</strong>建议先归档旧消息，否则最早的内容会被截断。</span>
+        <button type="button" class="x" aria-label="关闭提示"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="alert err">
+        <svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>
+        <span><strong>API 地址无效。</strong>地址应以 https:// 开头，修正后会自动重新校验。</span>
+        <button type="button" class="x" aria-label="关闭提示"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>Spinner</h2>
+    <div class="spinrow" style="margin-bottom:var(--ui-space-4);">
+      <button type="button" class="btn btn-primary" disabled><svg class="spin sm" viewBox="0 0 24 24" aria-hidden="true"><circle class="trk" cx="12" cy="12" r="9"/><circle class="arc" cx="12" cy="12" r="9"/></svg>发送中</button>
+      <span>行内：按钮内替换图标，占位不跳动</span>
+    </div>
+    <div class="pagebusy">
+      <svg class="spin lg" viewBox="0 0 24 24" role="status" aria-label="加载中"><circle class="trk" cx="12" cy="12" r="9"/><circle class="arc" cx="12" cy="12" r="9"/></svg>
+      <span>正在载入会话记录…</span>
+    </div>
+  </section>
+
+</main>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+  var ICON_OK='<svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>';
+  var ICON_ERR='<svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>';
+  function toast(kind,title,desc){
+    var box=document.getElementById('toasts');
+    var t=document.createElement('div');
+    t.className='toast '+kind;t.setAttribute('role','status');
+    t.innerHTML=(kind==='ok'?ICON_OK:ICON_ERR)+'<div><strong></strong><span></span></div><button type="button" class="x" aria-label="关闭通知"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    t.querySelector('strong').textContent=title;
+    t.querySelector('span').textContent=desc;
+    function kill(){if(t.parentNode)t.parentNode.removeChild(t);}
+    t.querySelector('.x').addEventListener('click',kill);
+    box.appendChild(t);
+    setTimeout(kill,4500);
+  }
+  document.getElementById('toastOkBtn').addEventListener('click',function(){toast('ok','任务已创建','「周报整理」进入进行中，可在右侧面板查看');});
+  document.getElementById('toastErrBtn').addEventListener('click',function(){toast('err','导出失败','磁盘空间不足——清理后再试');});
+  document.querySelectorAll('.toast .x,.alert .x').forEach(function(x){x.addEventListener('click',function(){var p=x.closest('.toast,.alert');if(p&&p.parentNode&&p.parentNode.id!=='toasts')p.remove();});});
+})();
+</script>
+</body>
+</html>

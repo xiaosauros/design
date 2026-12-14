@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>输入控件 · 组件示例</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="./demo.css">
+<script src="./theme.js" defer></script>
+<style>
+.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ui-space-5);}
+@media (max-width:800px){.demo-grid{grid-template-columns:1fr;}}
+.field{display:flex;flex-direction:column;gap:var(--ui-space-2);min-width:0;}
+.field>label,.flabel{font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);}
+.hint{font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);}
+.input,.textarea{background:var(--ui-bg-field);border-radius:var(--ui-radius-sm);transition:background-color var(--ui-dur-fast) var(--ui-ease-out);}
+.input{height:var(--ui-size-default);padding:0 var(--ui-space-3);}
+.textarea{padding:var(--ui-space-2) var(--ui-space-3);min-height:72px;line-height:var(--ui-lh-normal);}
+.input:focus,.textarea:focus{background:var(--ui-bg-field-focus);}
+:is(.input,.textarea)[aria-invalid="true"]{background:var(--ui-danger-bg);}
+.input:disabled,.textarea:disabled{background:var(--ui-bg-disabled);color:var(--ui-text-disabled);cursor:not-allowed;}
+.fmsg{display:flex;align-items:center;gap:var(--ui-space-1);font-size:var(--ui-fs-xs);}
+.fmsg.err{color:var(--ui-danger-text);}
+.fmsg.ok{color:var(--ui-success-text);}
+.ico{width:var(--ui-size-icon-md);height:var(--ui-size-icon-md);flex:none;}
+.ico-sm{width:var(--ui-size-icon-sm);height:var(--ui-size-icon-sm);flex:none;}
+.seg{display:inline-flex;background:var(--ui-bg-field);border-radius:var(--ui-radius-md);padding:2px;gap:2px;}
+.seg [role="radio"]{height:var(--ui-size-compact);padding:0 var(--ui-space-4);border-radius:var(--ui-radius-sm);font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);transition:background-color var(--ui-dur-fast) var(--ui-ease-out),color var(--ui-dur-fast) var(--ui-ease-out);}
+.seg [role="radio"][aria-checked="true"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);}
+.dd{position:relative;display:inline-block;min-width:220px;}
+.dd-trigger{display:flex;align-items:center;gap:var(--ui-space-2);width:100%;height:var(--ui-size-default);padding:0 var(--ui-space-3);background:var(--ui-bg-field);border-radius:var(--ui-radius-sm);font-size:var(--ui-fs-md);}
+.dd-trigger .val{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dd-trigger .ico{color:var(--ui-text-tertiary);}
+.dd-panel{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--ui-bg-overlay);border-radius:var(--ui-radius-md);box-shadow:var(--ui-shadow-overlay);padding:var(--ui-space-1);z-index:var(--ui-z-dropdown);}
+.dd-panel [role="option"]{display:flex;align-items:center;gap:var(--ui-space-2);height:var(--ui-size-compact);padding:0 var(--ui-space-3);border-radius:var(--ui-radius-sm);font-size:var(--ui-fs-sm);color:var(--ui-text-primary);cursor:pointer;}
+.dd-panel [role="option"]:hover{background:var(--ui-bg-hover);}
+.dd-panel [role="option"][aria-selected="true"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);font-weight:500;}
+.switch{width:40px;height:22px;border-radius:var(--ui-radius-full);background:var(--ui-bg-field);position:relative;flex:none;transition:background-color var(--ui-dur-base) var(--ui-ease-out);}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:var(--ui-radius-full);background:var(--ui-bg-surface);box-shadow:var(--ui-shadow-overlay);transition:transform var(--ui-dur-base) var(--ui-ease-out);}
+.switch[aria-checked="true"]{background:var(--ui-color-primary);}
+.switch[aria-checked="true"]::after{transform:translateX(18px);}
+.switch:disabled{background:var(--ui-bg-disabled);cursor:not-allowed;}
+.srow{display:flex;align-items:center;gap:var(--ui-space-3);min-height:36px;}
+.slabel{font-size:var(--ui-fs-md);}
+.chk,.rad{display:inline-flex;align-items:center;gap:var(--ui-space-2);font-size:var(--ui-fs-md);cursor:pointer;}
+.box{width:16px;height:16px;border-radius:var(--ui-radius-sm);background:var(--ui-bg-field);display:inline-flex;align-items:center;justify-content:center;color:var(--ui-text-inverse);transition:background-color var(--ui-dur-fast) var(--ui-ease-out);flex:none;}
+.box svg{visibility:hidden;}
+.chk input:checked+.box{background:var(--ui-color-primary);}
+.chk input:checked+.box svg{visibility:visible;}
+.rbox{width:16px;height:16px;border-radius:var(--ui-radius-full);background:var(--ui-bg-field);display:inline-flex;align-items:center;justify-content:center;transition:background-color var(--ui-dur-fast) var(--ui-ease-out);flex:none;}
+.rbox::after{content:"";width:6px;height:6px;border-radius:var(--ui-radius-full);background:var(--ui-text-inverse);transform:scale(0);transition:transform var(--ui-dur-fast) var(--ui-ease-out);}
+.rad input:checked+.rbox{background:var(--ui-color-primary);}
+.rad input:checked+.rbox::after{transform:scale(1);}
+.chk input:focus-visible,.rad input:focus-visible{outline:none;}
+.chk input:focus-visible+.box,.rad input:focus-visible+.rbox{outline:var(--ui-focus-width) solid var(--ui-color-primary);outline-offset:calc(-1 * var(--ui-focus-width));}
+.chk input:checked:focus-visible+.box,.rad input:checked:focus-visible+.rbox{outline-color:var(--ui-text-inverse);}
+.chk input:disabled+.box,.rad input:disabled+.rbox{background:var(--ui-bg-disabled);}
+.stepper{display:inline-flex;align-items:center;gap:var(--ui-space-1);}
+.stepper button{width:var(--ui-size-compact);height:var(--ui-size-compact);border-radius:var(--ui-radius-sm);background:var(--ui-bg-field);display:inline-flex;align-items:center;justify-content:center;color:var(--ui-text-secondary);}
+.stepper button:hover{background:var(--ui-bg-hover);color:var(--ui-text-primary);}
+.stepper output{min-width:56px;text-align:center;font-family:var(--ui-font-mono);font-variant-numeric:tabular-nums;font-size:var(--ui-fs-md);}
+input[type="range"]{-webkit-appearance:none;appearance:none;width:220px;height:var(--ui-size-compact);background:transparent;}
+input[type="range"]::-webkit-slider-runnable-track{height:4px;border-radius:var(--ui-radius-full);background:var(--ui-bg-field);}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:var(--ui-radius-full);background:var(--ui-color-primary);margin-top:-6px;}
+input[type="range"]::-moz-range-track{height:4px;border-radius:var(--ui-radius-full);background:var(--ui-bg-field);}
+input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:var(--ui-radius-full);background:var(--ui-color-primary);}
+.cal{width:280px;max-width:100%;background:var(--ui-bg-overlay);border-radius:var(--ui-radius-lg);box-shadow:var(--ui-shadow-overlay);padding:var(--ui-space-4);}
+.cal-head{display:flex;align-items:center;gap:var(--ui-space-2);margin-bottom:var(--ui-space-3);}
+.cal-head strong{flex:1;text-align:center;font-size:var(--ui-fs-md);}
+.cal-nav{width:var(--ui-size-compact);height:var(--ui-size-compact);border-radius:var(--ui-radius-sm);display:inline-flex;align-items:center;justify-content:center;color:var(--ui-text-secondary);}
+.cal-nav:hover{background:var(--ui-bg-hover);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;}
+.cal-grid .wd{font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);padding:var(--ui-space-1) 0;}
+.cal-day{height:32px;border-radius:var(--ui-radius-sm);font-size:var(--ui-fs-sm);color:var(--ui-text-primary);}
+.cal-day:hover{background:var(--ui-bg-hover);}
+.cal-day.today{box-shadow:inset 0 0 0 1px var(--ui-border-strong);}
+.cal-day[aria-pressed="true"]{background:var(--ui-color-primary);color:var(--ui-text-inverse);}
+.cal-day[aria-pressed="true"]:focus-visible{outline-color:var(--ui-text-inverse);}
+.cal-day:empty{visibility:hidden;}
+.cal-foot{margin-top:var(--ui-space-3);text-align:center;}
+.cal-foot button{font-size:var(--ui-fs-sm);color:var(--ui-color-primary);padding:var(--ui-space-1) var(--ui-space-2);border-radius:var(--ui-radius-sm);}
+.cal-foot button:hover{background:var(--ui-bg-hover);}
+.up{border:var(--ui-border-w) dashed var(--ui-border-strong);border-radius:var(--ui-radius-lg);padding:var(--ui-space-6);text-align:center;color:var(--ui-text-secondary);font-size:var(--ui-fs-sm);background:var(--ui-bg-canvas);transition:background-color var(--ui-dur-fast) var(--ui-ease-out),border-color var(--ui-dur-fast) var(--ui-ease-out);}
+.up.drag{background:var(--ui-bg-hover);border-color:var(--ui-color-primary);}
+.up .ico{margin:0 auto var(--ui-space-2);color:var(--ui-text-tertiary);}
+.uplist{margin-top:var(--ui-space-3);display:flex;flex-direction:column;gap:var(--ui-space-2);}
+.uprow{display:flex;align-items:center;gap:var(--ui-space-3);background:var(--ui-bg-canvas);border-radius:var(--ui-radius-md);padding:var(--ui-space-2) var(--ui-space-3);font-size:var(--ui-fs-sm);}
+.uprow .name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.thumb{width:36px;height:36px;border-radius:var(--ui-radius-sm);background:var(--ui-bg-hover);display:flex;align-items:center;justify-content:center;color:var(--ui-color-primary);flex:none;}
+.bar{height:4px;border-radius:var(--ui-radius-full);background:var(--ui-bg-field);overflow:hidden;width:120px;}
+.bar i{display:block;height:100%;background:var(--ui-color-primary);border-radius:var(--ui-radius-full);}
+.linkbtn{font-size:var(--ui-fs-xs);color:var(--ui-text-secondary);background:transparent;border:0;padding:var(--ui-space-1);border-radius:var(--ui-radius-sm);}
+.linkbtn:not(:disabled):hover{background:var(--ui-bg-hover);}
+.linkbtn:not(:disabled):active{background:var(--ui-bg-selected);}
+.linkbtn.ok{color:var(--ui-success-text);}
+.linkbtn:disabled{background:transparent;color:var(--ui-text-disabled);}
+</style>
+</head>
+<body>
+<header class="demo-top">
+  <h1>输入控件</h1>
+  <a href="./index.html">返回目录</a>
+  <a href="../DESIGN.md">设计规范</a>
+  <a href="../UI-BASELINE.md">对照卡</a>
+  <div class="theme-switch" role="group" aria-label="主题切换">
+    <button type="button" data-t="light" aria-pressed="true">浅色</button>
+    <button type="button" data-t="dark" aria-pressed="false">深色</button>
+    <button type="button" data-t="system" aria-pressed="false">系统</button>
+  </div>
+</header>
+<main class="demo-main">
+  <p class="demo-notice">设计演示，使用示例数据</p>
+
+  <section class="demo-section">
+    <h2>输入框</h2>
+    <div class="demo-grid">
+      <div class="field">
+        <label for="f1">会话名称</label>
+        <input id="f1" class="input" type="text" placeholder="例如：周四评审会纪要">
+        <span class="hint">名称会显示在左侧会话列表</span>
+      </div>
+      <div class="field">
+        <label for="f2">聚焦态（点击查看）</label>
+        <input id="f2" class="input" type="text" value="正在输入…">
+      </div>
+      <div class="field">
+        <label for="f3">API 地址</label>
+        <input id="f3" class="input" type="text" value="http:/example.com" aria-invalid="true" aria-describedby="f3msg">
+        <span id="f3msg" class="fmsg err"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>地址缺少斜杠——应为 https:// 开头，修正后自动重试</span>
+      </div>
+      <div class="field">
+        <label for="f4">已验证</label>
+        <input id="f4" class="input" type="text" value="https://service.example.com" aria-describedby="f4msg">
+        <span id="f4msg" class="fmsg ok"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>连接校验通过</span>
+      </div>
+      <div class="field">
+        <label for="f5">工作区 ID（锁定）</label>
+        <input id="f5" class="input" type="text" value="ws_8f2c" disabled>
+        <span class="hint">由系统分配，不可修改</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>文本域</h2>
+    <div class="field" style="max-width:520px;">
+      <div class="flabel"><label for="t1">会话开场提示</label> <span class="hint">Ctrl + Enter 发送 · 上限 200 字</span></div>
+      <textarea id="t1" class="textarea" maxlength="200" placeholder="写一段给助手的开场说明…"></textarea>
+      <span class="hint"><output id="t1n" for="t1">0</output> / 200</span>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>分段控件</h2>
+    <div class="seg" role="radiogroup" aria-label="回复长度">
+      <button type="button" role="radio" aria-checked="true">简短</button>
+      <button type="button" role="radio" aria-checked="false">均衡</button>
+      <button type="button" role="radio" aria-checked="false">详尽</button>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>下拉</h2>
+    <div class="demo-grid">
+      <div class="field">
+        <span class="flabel" id="dd1l">默认模型</span>
+        <div class="dd">
+          <button type="button" class="dd-trigger" id="dd1" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="dd1l dd1v">
+            <span class="val" id="dd1v">标准模式（均衡）</span>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+          </button>
+          <div class="dd-panel choice-list" id="dd1p" role="listbox" aria-labelledby="dd1l" hidden>
+            <div role="option" tabindex="-1" aria-selected="true">标准模式（均衡）</div>
+            <div role="option" tabindex="-1" aria-selected="false">快速模式（低延迟）</div>
+            <div role="option" tabindex="-1" aria-selected="false">深入模式（复杂推理）</div>
+          </div>
+        </div>
+        <span class="hint">单行值超长时截断显示，不换行</span>
+      </div>
+      <div class="field">
+        <span class="flabel">常驻面板对照</span>
+        <div class="dd-panel choice-list" style="position:static;box-shadow:var(--ui-shadow-overlay);" role="listbox" aria-label="输出格式">
+          <div role="option" tabindex="-1" aria-selected="true">Markdown</div>
+          <div role="option" tabindex="-1" aria-selected="false">纯文本</div>
+          <div role="option" tabindex="-1" aria-selected="false">JSON</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>开关</h2>
+    <div class="demo-grid">
+      <div>
+        <div class="srow">
+          <button type="button" class="switch" role="switch" aria-checked="true" aria-label="自动保存会话"></button>
+          <span class="slabel">自动保存会话</span>
+        </div>
+        <div class="srow">
+          <button type="button" class="switch" role="switch" aria-checked="false" aria-label="通知"></button>
+          <span class="slabel">任务完成时通知你</span>
+        </div>
+        <div class="srow">
+          <button type="button" class="switch" role="switch" aria-checked="true" disabled aria-label="工作区同步（由管理员锁定）"></button>
+          <span class="slabel" style="color:var(--ui-text-tertiary);">工作区同步（管理员锁定）</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--ui-space-3);">
+        <label class="chk"><input type="checkbox" checked><span class="box"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>随系统启动</label>
+        <label class="chk"><input type="checkbox"><span class="box"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>匿名使用统计</label>
+        <div role="radiogroup" aria-label="主题偏好" style="display:flex;gap:var(--ui-space-4);">
+          <label class="rad"><input type="radio" name="pref" checked><span class="rbox"></span>跟随系统</label>
+          <label class="rad"><input type="radio" name="pref"><span class="rbox"></span>固定浅色</label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>步进器</h2>
+    <div class="demo-grid">
+      <div class="field">
+        <span class="flabel">上下文条数上限</span>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="减少"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <output id="stepv" aria-live="polite">10</output>
+          <button type="button" data-step="1" aria-label="增加"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <span class="hint">范围 1–50</span>
+      </div>
+      <div class="field">
+        <span class="flabel">温度 <output id="tempv" for="temp" style="font-family:var(--ui-font-mono);">0.7</output></span>
+        <input type="range" id="temp" min="0" max="1" step="0.1" value="0.7">
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>日期时间</h2>
+    <div class="cal" role="group" aria-label="选择日期">
+      <div class="cal-head">
+        <button type="button" class="cal-nav" id="prevM" aria-label="上个月"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+        <strong id="calTitle" aria-live="polite">2026 年 11 月</strong>
+        <button type="button" class="cal-nav" id="nextM" aria-label="下个月"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="cal-grid" id="calGrid" aria-live="polite"></div>
+      <div class="cal-foot"><button type="button" id="calToday">回到今天</button></div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>上传</h2>
+    <div class="up" id="drop" tabindex="0" role="button" aria-label="上传文件：点击或拖拽到此处">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V5.5"/><path d="M6.5 11 12 5.5l5.5 5.5"/></svg>
+      把文件拖到这里，或点击选择
+      <input type="file" id="filein" class="sr-only" tabindex="-1" accept=".md,.txt,.png" multiple>
+    </div>
+    <div class="uplist" id="uplist">
+      <div class="uprow">
+        <span class="thumb"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4.5 17.5 5-5 6 5"/></svg></span>
+        <span class="name">会议纪要-draft.md</span>
+        <span class="bar"><i style="width:64%;"></i></span>
+        <button type="button" class="linkbtn">取消</button>
+      </div>
+      <div class="uprow">
+        <span class="thumb"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7l-4-4z"/><path d="M14 3v4h4"/></svg></span>
+        <span class="name">需求清单.txt</span>
+        <svg class="ico-sm" style="color:var(--ui-success-text);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>
+        <span class="hint">2.1 KB · 已上传</span>
+      </div>
+      <div class="uprow">
+        <span class="thumb"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7l-4-4z"/><path d="M14 3v4h4"/></svg></span>
+        <span class="name">架构图-final.psd</span>
+        <svg class="ico-sm" style="color:var(--ui-danger-text);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>
+        <span class="hint" style="color:var(--ui-danger-text);">格式不支持——改用 .png</span>
+        <button type="button" class="linkbtn">重试</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  /* 分段控件 */
+  document.querySelectorAll('.seg').forEach(function(g){
+    g.querySelectorAll('[role="radio"]').forEach(function(r){
+      r.addEventListener('click',function(){g.querySelectorAll('[role="radio"]').forEach(function(x){x.setAttribute('aria-checked','false');});r.setAttribute('aria-checked','true');});
+    });
+  });
+
+  /* 下拉 */
+  var trig=document.getElementById('dd1'),panel=document.getElementById('dd1p');
+  function openDD(){panel.hidden=false;trig.setAttribute('aria-expanded','true');var sel=panel.querySelector('[aria-selected="true"]')||panel.firstElementChild;sel.focus();}
+  function closeDD(rf){panel.hidden=true;trig.setAttribute('aria-expanded','false');if(rf)trig.focus();}
+  trig.addEventListener('click',function(){panel.hidden?openDD():closeDD(true);});
+  trig.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='Enter'||e.key===' '){e.preventDefault();if(panel.hidden)openDD();}});
+  panel.addEventListener('keydown',function(e){
+    var opts=[].slice.call(panel.querySelectorAll('[role="option"]'));
+    var i=opts.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'){e.preventDefault();opts[Math.min(i+1,opts.length-1)].focus();}
+    else if(e.key==='ArrowUp'){e.preventDefault();opts[Math.max(i-1,0)].focus();}
+    else if(e.key==='Escape'){e.preventDefault();closeDD(true);}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(opts[i]);}
+  });
+  function pick(opt){panel.querySelectorAll('[role="option"]').forEach(function(o){o.setAttribute('aria-selected','false');});opt.setAttribute('aria-selected','true');document.getElementById('dd1v').textContent=opt.textContent;closeDD(true);}
+  panel.querySelectorAll('[role="option"]').forEach(function(o){o.addEventListener('click',function(){pick(o);});});
+  document.addEventListener('click',function(e){if(!panel.hidden&&!panel.contains(e.target)&&e.target!==trig)closeDD(false);});
+
+  /* 文本域计数 */
+  var t1=document.getElementById('t1'),t1n=document.getElementById('t1n');
+  function cnt(){t1n.textContent=t1.value.length;}
+  t1.addEventListener('input',cnt);cnt();
+
+  /* 步进器 */
+  var sv=document.getElementById('stepv');
+  document.querySelectorAll('.stepper [data-step]').forEach(function(b){
+    b.addEventListener('click',function(){var v=Math.min(50,Math.max(1,parseInt(sv.textContent,10)+parseInt(b.dataset.step,10)));sv.textContent=v;});
+  });
+
+  /* 滑块 */
+  var temp=document.getElementById('temp'),tv=document.getElementById('tempv');
+  temp.addEventListener('input',function(){tv.textContent=temp.value;});
+
+  /* 月历 */
+  var grid=document.getElementById('calGrid'),title=document.getElementById('calTitle');
+  var cur=new Date(2026,10,1),sel=new Date(2026,10,8),today=new Date(2026,10,8);
+  var WD=['一','二','三','四','五','六','日'];
+  function render(){
+    title.textContent=cur.getFullYear()+' 年 '+(cur.getMonth()+1)+' 月';
+    grid.innerHTML='';
+    WD.forEach(function(w){var s=document.createElement('span');s.className='wd';s.textContent=w;grid.appendChild(s);});
+    var first=new Date(cur.getFullYear(),cur.getMonth(),1);
+    var off=(first.getDay()+6)%7;
+    for(var i=0;i<off;i++){var e=document.createElement('button');e.type='button';e.className='cal-day';e.tabIndex=-1;e.setAttribute('aria-hidden','true');grid.appendChild(e);}
+    var days=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();
+    for(var d=1;d<=days;d++){
+      (function(d){
+        var b=document.createElement('button');b.type='button';b.className='cal-day';b.textContent=d;
+        var isSel=sel&&sel.getFullYear()===cur.getFullYear()&&sel.getMonth()===cur.getMonth()&&sel.getDate()===d;
+        var isToday=today.getFullYear()===cur.getFullYear()&&today.getMonth()===cur.getMonth()&&today.getDate()===d;
+        if(isSel)b.setAttribute('aria-pressed','true');
+        if(isToday)b.classList.add('today');
+        b.setAttribute('aria-label',cur.getFullYear()+'年'+(cur.getMonth()+1)+'月'+d+'日'+(isToday?'（今天）':''));
+        b.addEventListener('click',function(){sel=new Date(cur.getFullYear(),cur.getMonth(),d);render();});
+        grid.appendChild(b);
+      })(d);
+    }
+  }
+  document.getElementById('prevM').addEventListener('click',function(){cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);render();});
+  document.getElementById('nextM').addEventListener('click',function(){cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);render();});
+  document.getElementById('calToday').addEventListener('click',function(){cur=new Date(today.getFullYear(),today.getMonth(),1);sel=new Date(today);render();});
+  render();
+
+  /* 上传 */
+  var drop=document.getElementById('drop'),fin=document.getElementById('filein');
+  function fakeUpload(name){
+    var row=document.createElement('div');row.className='uprow';
+    row.innerHTML='<span class="thumb"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7l-4-4z"/><path d="M14 3v4h4"/></svg></span><span class="name"></span><span class="bar"><i style="width:0%;"></i></span><button type="button" class="linkbtn">取消</button>';
+    row.querySelector('.name').textContent=name;
+    document.getElementById('uplist').prepend(row);
+    var fill=row.querySelector('.bar i'),p=0,btn=row.querySelector('.linkbtn');
+    var timer=setInterval(function(){p+=20;fill.style.width=Math.min(p,100)+'%';if(p>=100){clearInterval(timer);btn.textContent='已完成';btn.className='linkbtn ok';btn.disabled=true;}},300);
+    btn.addEventListener('click',function(){clearInterval(timer);row.remove();});
+  }
+  drop.addEventListener('click',function(){fin.click();});
+  drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fin.click();}});
+  fin.addEventListener('change',function(){[].slice.call(fin.files).forEach(function(f){fakeUpload(f.name);});fin.value='';});
+  ['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('drag');});});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('drag');});});
+  drop.addEventListener('drop',function(e){[].slice.call(e.dataTransfer.files).forEach(function(f){fakeUpload(f.name);});});
+})();
+</script>
+</body>
+</html>

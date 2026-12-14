@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>导航 · 组件示例</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="./demo.css">
+<script src="./theme.js" defer></script>
+<style>
+.ico{width:var(--ui-size-icon-md);height:var(--ui-size-icon-md);flex:none;}
+/* 顶部导航 */
+.topnav{display:flex;align-items:center;gap:var(--ui-space-5);background:var(--ui-bg-canvas);border-radius:var(--ui-radius-lg);padding:var(--ui-space-2) var(--ui-space-4);}
+.brand{display:flex;align-items:center;gap:var(--ui-space-2);font-weight:600;font-size:var(--ui-fs-md);}
+.brand .mark{width:24px;height:24px;border-radius:var(--ui-radius-md);background:var(--ui-bg-selected);display:flex;align-items:center;justify-content:center;color:var(--ui-text-primary);font-weight:700;font-size:var(--ui-fs-xs);font-family:var(--ui-font-mono);}
+.topnav .links{display:flex;gap:var(--ui-space-1);flex:1;}
+.topnav .links a{height:var(--ui-size-compact);display:inline-flex;align-items:center;padding:0 var(--ui-space-3);border-radius:var(--ui-radius-md);font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);}
+.topnav .links a:hover{background:var(--ui-bg-hover);color:var(--ui-text-primary);}
+.topnav .links a[aria-current="page"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);font-weight:500;}
+.topnav .ops{display:flex;gap:var(--ui-space-2);}
+@media (max-width:700px){.topnav .links{display:none;}.topnav .menu-toggle{display:inline-flex !important;}}
+.menu-toggle{display:none;align-items:center;justify-content:center;width:var(--ui-size-compact);height:var(--ui-size-compact);border-radius:var(--ui-radius-md);color:var(--ui-text-secondary);position:relative;}
+.menu-toggle:hover{background:var(--ui-bg-hover);}
+.mnav{position:absolute;top:calc(100% + 4px);right:0;background:var(--ui-bg-overlay);border-radius:var(--ui-radius-md);box-shadow:var(--ui-shadow-overlay);padding:var(--ui-space-1);min-width:160px;z-index:var(--ui-z-dropdown);}
+.mnav a{height:var(--ui-size-compact);display:flex;align-items:center;padding:0 var(--ui-space-3);border-radius:var(--ui-radius-sm);font-size:var(--ui-fs-sm);color:var(--ui-text-primary);}
+.mnav a:hover{background:var(--ui-bg-hover);}
+.mnav a[aria-current="page"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);font-weight:500;}
+/* 侧栏 */
+.side{display:flex;background:var(--ui-bg-canvas);border-radius:var(--ui-radius-lg);overflow:hidden;min-height:300px;}
+.sidebar{width:220px;background:var(--ui-bg-canvas);padding:var(--ui-space-4);display:flex;flex-direction:column;gap:var(--ui-space-1);}
+.sidegroup{font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);padding:var(--ui-space-3) var(--ui-space-2) var(--ui-space-1);letter-spacing:.04em;}
+.sitem{display:flex;align-items:center;gap:var(--ui-space-2);height:var(--ui-size-default);padding:0 var(--ui-space-2);border-radius:var(--ui-radius-md);font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);cursor:pointer;transition:background-color var(--ui-dur-fast) var(--ui-ease-out);}
+.sitem:hover{background:var(--ui-bg-hover);color:var(--ui-text-primary);}
+.sitem[aria-current="true"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);font-weight:500;}
+.sitem .cnt{margin-left:auto;font-family:var(--ui-font-mono);font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);}
+.sitem .run{width:6px;height:6px;border-radius:var(--ui-radius-full);background:var(--ui-success-text);flex:none;}
+.sidemain{flex:1;background:var(--ui-bg-surface);padding:var(--ui-space-4);display:flex;align-items:flex-start;}
+/* 标签页 */
+.tabs [role="tab"]{height:var(--ui-size-default);padding:0 var(--ui-space-4);border-radius:var(--ui-radius-md);font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);transition:background-color var(--ui-dur-fast) var(--ui-ease-out),color var(--ui-dur-fast) var(--ui-ease-out);}
+.tabs [role="tab"][aria-selected="true"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);}
+.tabs [role="tab"]:hover{color:var(--ui-text-primary);}
+.tabpanel{margin-top:var(--ui-space-3);padding:var(--ui-space-4);background:var(--ui-bg-canvas);border-radius:var(--ui-radius-md);font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);min-height:64px;}
+/* 分页 */
+.pager{display:flex;align-items:center;gap:var(--ui-space-1);}
+.pager button{min-width:var(--ui-size-compact);height:var(--ui-size-compact);padding:0 var(--ui-space-2);border-radius:var(--ui-radius-sm);font-size:var(--ui-fs-sm);font-family:var(--ui-font-mono);color:var(--ui-text-secondary);}
+.pager button:hover{background:var(--ui-bg-hover);}
+.pager button[aria-current="page"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);}
+.pager .sum{font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);margin-left:var(--ui-space-3);}
+.pager button:disabled{color:var(--ui-text-disabled);background:none;cursor:not-allowed;}
+/* 面包屑 */
+.crumbs{display:flex;align-items:center;gap:var(--ui-space-2);font-size:var(--ui-fs-sm);}
+.crumbs a{color:var(--ui-text-secondary);padding:var(--ui-space-1) var(--ui-space-2);border-radius:var(--ui-radius-sm);}
+.crumbs a:hover{background:var(--ui-bg-hover);color:var(--ui-text-primary);}
+.crumbs .sep{color:var(--ui-text-tertiary);}
+.crumbs [aria-current="page"]{color:var(--ui-text-primary);font-weight:500;}
+/* 步骤条 */
+.steps{display:flex;align-items:center;gap:var(--ui-space-2);flex-wrap:wrap;}
+.step{display:flex;align-items:center;gap:var(--ui-space-2);font-size:var(--ui-fs-sm);color:var(--ui-text-tertiary);}
+.step .dot{width:24px;height:24px;border-radius:var(--ui-radius-full);background:var(--ui-bg-field);display:flex;align-items:center;justify-content:center;font-family:var(--ui-font-mono);font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);flex:none;}
+.step.done{color:var(--ui-text-secondary);}
+.step.done .dot{background:var(--ui-success-bg);color:var(--ui-success-text);}
+.step.now{color:var(--ui-color-primary);font-weight:500;}
+.step.now .dot{background:var(--ui-color-primary);color:var(--ui-text-inverse);}
+.step-line{width:32px;height:var(--ui-border-w);background:var(--ui-border);}
+</style>
+</head>
+<body>
+<header class="demo-top">
+  <h1>导航</h1>
+  <a href="./index.html">返回目录</a>
+  <a href="../DESIGN.md">设计规范</a>
+  <a href="../UI-BASELINE.md">对照卡</a>
+  <div class="theme-switch" role="group" aria-label="主题切换">
+    <button type="button" data-t="light" aria-pressed="true">浅色</button>
+    <button type="button" data-t="dark" aria-pressed="false">深色</button>
+    <button type="button" data-t="system" aria-pressed="false">系统</button>
+  </div>
+</header>
+<main class="demo-main">
+  <p class="demo-notice">设计演示，使用示例数据</p>
+
+  <section class="demo-section">
+    <h2>顶部导航</h2>
+    <nav class="topnav" aria-label="站点导航示例">
+      <span class="brand"><span class="mark" aria-hidden="true">工</span>工作台</span>
+      <div class="links">
+        <a href="#" aria-current="page">工作台</a>
+        <a href="#">任务</a>
+        <a href="#">知识库</a>
+      </div>
+      <div class="ops">
+        <button type="button" class="menu-toggle" id="mtoggle" aria-haspopup="true" aria-expanded="false" aria-label="打开导航菜单"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <button type="button" class="menu-toggle" style="display:inline-flex;" aria-label="搜索"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8 20.5 20.5"/></svg></button>
+      </div>
+      <div class="mnav choice-list" id="mnav" hidden>
+        <a href="#" aria-current="page">工作台</a>
+        <a href="#">任务</a>
+        <a href="#">知识库</a>
+      </div>
+    </nav>
+  </section>
+
+  <section class="demo-section">
+    <h2>侧栏项（桌面）</h2>
+    <div class="side">
+      <nav class="sidebar" aria-label="工作区导航示例">
+        <span class="sidegroup">会话</span>
+        <a href="#" class="sitem" aria-current="true">进行中的会话<span class="cnt">3</span></a>
+        <a href="#" class="sitem">本周归档<span class="cnt">12</span></a>
+        <a href="#" class="sitem">全部<span class="cnt">86</span></a>
+        <span class="sidegroup">自动化</span>
+        <a href="#" class="sitem">运行中<span class="run" aria-label="有任务正在运行"></span><span class="cnt">2</span></a>
+        <a href="#" class="sitem">定时任务<span class="cnt">5</span></a>
+        <a href="#" class="sitem">模板库</a>
+      </nav>
+      <div class="sidemain"><span style="font-size:var(--ui-fs-sm);color:var(--ui-text-tertiary);">主内容区（bg-surface，与侧栏 bg-canvas 形成背景差）</span></div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>标签页</h2>
+    <div class="tabs">
+      <div role="tablist" aria-label="右侧面板" style="display:flex;gap:var(--ui-space-1);">
+        <button type="button" role="tab" id="tab1" aria-selected="true" aria-controls="tp1">任务清单</button>
+        <button type="button" role="tab" id="tab2" aria-selected="false" aria-controls="tp2" tabindex="-1">上下文</button>
+        <button type="button" role="tab" id="tab3" aria-selected="false" aria-controls="tp3" tabindex="-1">参数</button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="tp1" aria-labelledby="tab1">任务清单：当前会话产出的 3 个任务，2 个进行中。</div>
+      <div class="tabpanel" role="tabpanel" id="tp2" aria-labelledby="tab2" hidden>上下文：本会话引用了 2 个文件与 1 段网页摘录。</div>
+      <div class="tabpanel" role="tabpanel" id="tp3" aria-labelledby="tab3" hidden>参数：模型 标准模式，温度 0.7，上下文上限 10 条。</div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>分页</h2>
+    <nav class="pager" aria-label="任务分页">
+      <button type="button" disabled aria-label="上一页">‹</button>
+      <button type="button" aria-current="page">1</button>
+      <button type="button">2</button>
+      <button type="button">3</button>
+      <button type="button" aria-label="下一页">›</button>
+      <span class="sum">共 86 条 · 第 1 / 3 页</span>
+    </nav>
+  </section>
+
+  <section class="demo-section">
+    <h2>面包屑</h2>
+    <nav class="crumbs" aria-label="面包屑示例">
+      <a href="#">工作台</a><span class="sep" aria-hidden="true">/</span>
+      <a href="#">任务</a><span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">周报整理</span>
+    </nav>
+  </section>
+
+  <section class="demo-section">
+    <h2>步骤条</h2>
+    <ol class="steps">
+      <li class="step done"><span class="dot"><svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>整理素材</li>
+      <li class="step-line" role="presentation"></li>
+      <li class="step done"><span class="dot"><svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>生成初稿</li>
+      <li class="step-line" role="presentation"></li>
+      <li class="step now"><span class="dot" aria-current="step">3</span>人工复核</li>
+      <li class="step-line" role="presentation"></li>
+      <li class="step"><span class="dot">4</span>发布归档</li>
+    </ol>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  /* 窄屏折叠菜单 */
+  var mt=document.getElementById('mtoggle'),mn=document.getElementById('mnav');
+  mt.addEventListener('click',function(e){e.stopPropagation();var open=mn.hidden;mn.hidden=!open;mt.setAttribute('aria-expanded',String(open));});
+  document.addEventListener('click',function(e){if(!mn.hidden&&!mn.contains(e.target)&&e.target!==mt){mn.hidden=true;mt.setAttribute('aria-expanded','false');}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mn.hidden){mn.hidden=true;mt.setAttribute('aria-expanded','false');mt.focus();}});
+
+  /* 标签页（方向键） */
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab){
+    tabs.forEach(function(t){t.setAttribute('aria-selected','false');t.tabIndex=-1;document.getElementById(t.getAttribute('aria-controls')).hidden=true;});
+    tab.setAttribute('aria-selected','true');tab.tabIndex=0;tab.focus();
+    document.getElementById(tab.getAttribute('aria-controls')).hidden=false;
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(t);});
+    t.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(d){e.preventDefault();select(tabs[(i+d+tabs.length)%tabs.length]);}
+    });
+  });
+})();
+</script>
+</body>
+</html>

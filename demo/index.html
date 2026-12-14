@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通用 UI 设计示例</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script src="./theme.js" defer></script>
+  <style>
+    .demo-main { max-width: 760px; }
+    .demo-main h2 { font-size: var(--ui-fs-xxl); margin-bottom: var(--ui-space-3); }
+    .demo-main p { color: var(--ui-text-secondary); margin-bottom: var(--ui-space-5); }
+    .pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ui-space-2) var(--ui-space-4); }
+    .pages a { display: block; padding: var(--ui-space-3); border-radius: var(--ui-radius-md); }
+    .pages a:hover { background: var(--ui-bg-hover); }
+    .pages .scenario { grid-column: 1 / -1; font-weight: 600; background: var(--ui-bg-surface); }
+    @media (max-width: 480px) { .pages { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="demo-top">
+    <h1>通用 UI 设计示例</h1>
+    <a href="../DESIGN.md">设计规范</a>
+    <a href="../UI-BASELINE.md">对照卡</a>
+    <div class="theme-switch" role="group" aria-label="主题切换">
+      <button type="button" data-t="light" aria-pressed="true">浅色</button>
+      <button type="button" data-t="dark" aria-pressed="false">深色</button>
+      <button type="button" data-t="system" aria-pressed="false">系统</button>
+    </div>
+  </header>
+  <main class="demo-main">
+    <h2>组件与场景</h2>
+    <p class="demo-notice">设计演示，使用示例数据</p>
+    <nav class="pages" aria-label="示例目录">
+      <a class="scenario" href="./product.html">任务清单 · 完整场景</a>
+      <a href="./buttons.html">按钮</a>
+      <a href="./icons.html">图标</a>
+      <a href="./forms.html">输入控件</a>
+      <a href="./forms-scenes.html">整组表单</a>
+      <a href="./navigation.html">导航</a>
+      <a href="./data.html">数据展示</a>
+      <a href="./overlays.html">浮层</a>
+      <a href="./feedback.html">反馈</a>
+      <a href="./layouts.html">布局</a>
+    </nav>
+  </main>
+</body>
+</html>

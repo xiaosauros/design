@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>按钮 · 组件示例</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="./demo.css">
+<script src="./theme.js" defer></script>
+<style>
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-3);}
+.ico{width:var(--ui-size-icon-md);height:var(--ui-size-icon-md);flex:none;}
+.ico-sm{width:var(--ui-size-icon-sm);height:var(--ui-size-icon-sm);flex:none;}
+.spin{width:var(--ui-size-icon-sm);height:var(--ui-size-icon-sm);color:currentColor;animation:spin .8s linear infinite;flex:none;}
+.spin .trk{fill:none;stroke:var(--ui-focus-ring-color);stroke-width:3;}
+.spin .arc{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:42 57;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:var(--ui-size-default);height:var(--ui-size-default);border-radius:var(--ui-radius-md);color:var(--ui-text-secondary);transition:background-color var(--ui-dur-fast) var(--ui-ease-out),color var(--ui-dur-fast) var(--ui-ease-out);}
+.ibtn:not(:disabled):hover{background:var(--ui-bg-hover);color:var(--ui-text-primary);}
+.ibtn:disabled{color:var(--ui-text-disabled);background:transparent;cursor:not-allowed;}
+.bgroup{display:inline-flex;background:var(--ui-bg-field);border-radius:var(--ui-radius-md);padding:2px;gap:2px;}
+.bgroup button{height:var(--ui-size-compact);padding:0 var(--ui-space-3);border-radius:var(--ui-radius-sm);font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);}
+.bgroup button[aria-checked="true"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);}
+.note{font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);margin-top:var(--ui-space-3);}
+</style>
+</head>
+<body>
+<header class="demo-top">
+  <h1>按钮</h1>
+  <a href="./index.html">返回目录</a>
+  <a href="../DESIGN.md">设计规范</a>
+  <a href="../UI-BASELINE.md">对照卡</a>
+  <div class="theme-switch" role="group" aria-label="主题切换">
+    <button type="button" data-t="light" aria-pressed="true">浅色</button>
+    <button type="button" data-t="dark" aria-pressed="false">深色</button>
+    <button type="button" data-t="system" aria-pressed="false">系统</button>
+  </div>
+</header>
+<main class="demo-main">
+  <p class="demo-notice">设计演示，使用示例数据</p>
+
+  <section class="demo-section">
+    <h2>变体</h2>
+    <div class="row rowv">
+      <button type="button" class="btn btn-primary">新建任务</button>
+      <button type="button" class="btn btn-secondary">保存草稿</button>
+      <button type="button" class="btn btn-ghost">导入会话</button>
+      <button type="button" class="btn btn-secondary is-danger">删除任务</button>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>尺寸</h2>
+    <div class="row rows">
+      <button type="button" class="btn btn-primary btn-compact">运行</button>
+      <button type="button" class="btn btn-primary">提交</button>
+      <button type="button" class="btn btn-primary btn-large">创建第一个任务</button>
+    </div>
+    <p class="note">移动端触达下限 44px 由命中区补足；本系统载体为桌面，默认档 34px。</p>
+  </section>
+
+  <section class="demo-section">
+    <h2>状态矩阵</h2>
+    <div class="row rowp" style="margin-bottom:var(--ui-space-3);">
+      <strong style="font-size:var(--ui-fs-sm);width:88px;">primary</strong>
+      <button type="button" class="btn btn-primary">默认</button>
+      <button type="button" class="btn btn-primary is-hover">悬停</button>
+      <button type="button" class="btn btn-primary is-focus">焦点</button>
+      <button type="button" class="btn btn-primary is-active">按压</button>
+      <button type="button" class="btn btn-primary" disabled>禁用</button>
+      <button type="button" class="btn btn-primary"><svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><circle class="trk" cx="12" cy="12" r="9"/><circle class="arc" cx="12" cy="12" r="9"/></svg>处理中</button>
+    </div>
+    <div class="row rowsec">
+      <strong style="font-size:var(--ui-fs-sm);width:88px;">secondary</strong>
+      <button type="button" class="btn btn-secondary">默认</button>
+      <button type="button" class="btn btn-secondary is-hover">悬停</button>
+      <button type="button" class="btn btn-secondary is-focus">焦点</button>
+      <button type="button" class="btn btn-secondary is-active">按压</button>
+      <button type="button" class="btn btn-secondary" disabled>禁用</button>
+      <button type="button" class="btn btn-secondary"><svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><circle class="trk" cx="12" cy="12" r="9"/><circle class="arc" cx="12" cy="12" r="9"/></svg>处理中</button>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>图标按钮</h2>
+    <div class="row" style="margin-bottom:var(--ui-space-4);">
+      <button type="button" class="ibtn" aria-label="复制会话"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></svg></button>
+      <button type="button" class="ibtn" aria-label="刷新"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 4v5h-5"/><path d="M19.8 13.7A8 8 0 1 1 18.4 6l2.1 3"/></svg></button>
+      <button type="button" class="ibtn" aria-label="设置"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.81 5.99L10.42 3.04L13.58 3.04L14.19 5.99L16.11 7.10L18.97 6.15L20.55 8.89L18.30 10.89L18.30 13.11L20.55 15.11L18.97 17.85L16.11 16.90L14.19 18.01L13.58 20.96L10.42 20.96L9.81 18.01L7.89 16.90L5.03 17.85L3.45 15.11L5.70 13.11L5.70 10.89L3.45 8.89L5.03 6.15L7.89 7.10Z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+      <button type="button" class="ibtn" disabled aria-label="下载（不可用）"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 19.5h16"/></svg></button>
+    </div>
+    <div class="bgroup" role="radiogroup" aria-label="视图切换">
+      <button type="button" role="radio" aria-checked="true">列表</button>
+      <button type="button" role="radio" aria-checked="false">看板</button>
+      <button type="button" role="radio" aria-checked="false">时间线</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  document.querySelectorAll('.bgroup [role="radio"]').forEach(function(r){
+    r.addEventListener('click',function(){
+      r.closest('.bgroup').querySelectorAll('[role="radio"]').forEach(function(x){x.setAttribute('aria-checked','false');});
+      r.setAttribute('aria-checked','true');
+    });
+  });
+})();
+</script>
+</body>
+</html>

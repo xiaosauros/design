@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浮层 · 组件示例</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="./demo.css">
+<script src="./theme.js" defer></script>
+<style>
+.row{display:flex;flex-wrap:wrap;gap:var(--ui-space-3);align-items:flex-start;}
+.ico{width:var(--ui-size-icon-md);height:var(--ui-size-icon-md);flex:none;}
+.ico-sm{width:var(--ui-size-icon-sm);height:var(--ui-size-icon-sm);flex:none;}
+.anchor{position:relative;display:inline-block;}
+.menu{position:absolute;top:calc(100% + 4px);left:0;min-width:200px;background:var(--ui-bg-overlay);border-radius:var(--ui-radius-md);box-shadow:var(--ui-shadow-overlay);padding:var(--ui-space-1);z-index:var(--ui-z-dropdown);}
+.mg{font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);padding:var(--ui-space-2) var(--ui-space-3) var(--ui-space-1);}
+.mi{display:flex;align-items:center;gap:var(--ui-space-2);width:100%;height:var(--ui-size-compact);padding:0 var(--ui-space-3);border-radius:var(--ui-radius-sm);font-size:var(--ui-fs-sm);color:var(--ui-text-primary);text-align:left;}
+.mi:hover{background:var(--ui-bg-hover);}
+.mi kbd{margin-left:auto;font-family:var(--ui-font-mono);font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);background:var(--ui-bg-field);border-radius:var(--ui-radius-xs);padding:1px 5px;}
+.ddpanel{position:static;min-width:200px;background:var(--ui-bg-overlay);border-radius:var(--ui-radius-md);box-shadow:var(--ui-shadow-overlay);padding:var(--ui-space-1);vertical-align:top;}
+.ddpanel [role="option"]{display:flex;align-items:center;gap:var(--ui-space-2);height:var(--ui-size-compact);padding:0 var(--ui-space-3);border-radius:var(--ui-radius-sm);font-size:var(--ui-fs-sm);}
+.ddpanel [role="option"]:hover{background:var(--ui-bg-hover);}
+.ddpanel [role="option"][aria-selected="true"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);font-weight:500;}
+/* 模态与抽屉 */
+.mask{position:fixed;inset:0;background:var(--ui-bg-mask);z-index:var(--ui-z-mask);}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 48px));background:var(--ui-bg-overlay);border-radius:var(--ui-radius-lg);box-shadow:var(--ui-shadow-float);padding:var(--ui-space-5);z-index:var(--ui-z-modal);}
+.modal h3{font-size:var(--ui-fs-lg);margin-bottom:var(--ui-space-2);}
+.modal p{font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);margin-bottom:var(--ui-space-4);}
+.modal .ops{display:flex;justify-content:flex-end;gap:var(--ui-space-3);}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);background:var(--ui-bg-overlay);box-shadow:var(--ui-shadow-float);z-index:var(--ui-z-modal);padding:var(--ui-space-5);display:flex;flex-direction:column;gap:var(--ui-space-4);}
+.drawer h3{font-size:var(--ui-fs-lg);}
+.drawer p{font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);}
+/* tooltip */
+.tip-anchor{position:relative;display:inline-block;}
+.tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--ui-bg-overlay);box-shadow:var(--ui-shadow-overlay);border-radius:var(--ui-radius-sm);padding:var(--ui-space-1) var(--ui-space-2);font-size:var(--ui-fs-xs);color:var(--ui-text-primary);white-space:nowrap;z-index:var(--ui-z-dropdown);}
+/* 气泡确认 */
+.pop{position:absolute;top:calc(100% + 6px);left:0;width:230px;background:var(--ui-bg-overlay);border-radius:var(--ui-radius-md);box-shadow:var(--ui-shadow-float);padding:var(--ui-space-4);z-index:var(--ui-z-dropdown);}
+.pop p{font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);margin-bottom:var(--ui-space-3);}
+.pop .ops{display:flex;justify-content:flex-end;gap:var(--ui-space-2);}
+.pop .btn{height:var(--ui-size-compact);font-size:var(--ui-fs-xs);padding:0 var(--ui-space-3);}
+/* 预览 */
+.pvrow{display:flex;gap:var(--ui-space-3);flex-wrap:wrap;}
+.pvthumb{width:96px;height:72px;border-radius:var(--ui-radius-md);background:var(--ui-bg-field);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ui-space-1);font-size:var(--ui-fs-xs);color:var(--ui-text-secondary);}
+.pvthumb[aria-pressed="true"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);box-shadow:inset 0 0 0 1px var(--ui-color-primary);}
+.pvmain{margin-top:var(--ui-space-4);background:var(--ui-bg-canvas);border-radius:var(--ui-radius-md);padding:var(--ui-space-5);display:flex;align-items:center;justify-content:center;min-height:160px;position:relative;}
+.pvmain .meta{position:absolute;left:var(--ui-space-3);bottom:var(--ui-space-2);font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);}
+.pvclose{position:absolute;top:var(--ui-space-2);right:var(--ui-space-2);width:var(--ui-size-compact);height:var(--ui-size-compact);border-radius:var(--ui-radius-sm);display:flex;align-items:center;justify-content:center;color:var(--ui-text-secondary);}
+.pvclose:hover{background:var(--ui-bg-hover);color:var(--ui-text-primary);}
+.note{font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);}
+</style>
+</head>
+<body>
+<header class="demo-top">
+  <h1>浮层</h1>
+  <a href="./index.html">返回目录</a>
+  <a href="../DESIGN.md">设计规范</a>
+  <a href="../UI-BASELINE.md">对照卡</a>
+  <div class="theme-switch" role="group" aria-label="主题切换">
+    <button type="button" data-t="light" aria-pressed="true">浅色</button>
+    <button type="button" data-t="dark" aria-pressed="false">深色</button>
+    <button type="button" data-t="system" aria-pressed="false">系统</button>
+  </div>
+</header>
+<main class="demo-main">
+  <p class="demo-notice">设计演示，使用示例数据</p>
+
+  <section class="demo-section">
+    <h2>菜单</h2>
+    <div class="row rowm">
+      <span class="anchor">
+        <button type="button" class="btn btn-secondary" id="menuBtn" aria-haspopup="true" aria-expanded="false">会话操作</button>
+        <div class="menu choice-list" id="menuPanel" role="menu" aria-label="会话操作" hidden>
+          <div class="mg">会话</div>
+          <button type="button" class="mi" role="menuitem">重命名<kbd>F2</kbd></button>
+          <button type="button" class="mi" role="menuitem">导出 Markdown<kbd>Ctrl+E</kbd></button>
+          <div class="mg">归档</div>
+          <button type="button" class="mi" role="menuitem">移入归档<kbd>Ctrl+D</kbd></button>
+          <button type="button" class="mi is-danger" role="menuitem">删除会话<kbd>Del</kbd></button>
+        </div>
+      </span>
+      <span class="anchor">
+        <span class="menu choice-list" style="position:static;" role="menu" aria-label="菜单常驻实例">
+          <div class="mg">视图</div>
+          <button type="button" class="mi" role="menuitem">紧凑行距<kbd>Ctrl+1</kbd></button>
+          <button type="button" class="mi" role="menuitem">宽松行距<kbd>Ctrl+2</kbd></button>
+        </span>
+      </span>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>下拉面板</h2>
+    <div class="ddpanel choice-list" role="listbox" aria-label="输出语言">
+      <div role="option" tabindex="-1" aria-selected="true">中文（默认）</div>
+      <div role="option" tabindex="-1" aria-selected="false">English</div>
+      <div role="option" tabindex="-1" aria-selected="false">中日双语</div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>命令面板</h2>
+    <button type="button" class="btn btn-primary" id="cmdBtn">打开命令面板（Ctrl+K）</button>
+  </section>
+
+  <section class="demo-section">
+    <h2>模态</h2>
+    <div class="row opsm"><button type="button" class="btn btn-secondary" id="modalBtn">删除「竞品速览」任务</button></div>
+  </section>
+
+  <section class="demo-section">
+    <h2>Tooltip</h2>
+    <div class="row rowt" style="align-items:center;">
+      <span class="tip-anchor">
+        <button type="button" class="btn btn-secondary" id="tipBtn">悬停我看提示</button>
+        <span class="tip" id="tipPanel" role="tooltip" hidden>把会话导出为 Markdown 文件</span>
+      </span>
+      <span class="tip-anchor">
+        <span class="tip" style="position:static;transform:none;">常驻实例：Ctrl+E 导出</span>
+      </span>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>气泡确认</h2>
+    <div class="row rowpop">
+      <span class="anchor anchorpop">
+        <button type="button" class="btn btn-secondary" id="popBtn" aria-expanded="false">清空回收站</button>
+        <div class="pop" id="popPanel" role="alertdialog" aria-label="清空确认" hidden>
+          <p>清空后 12 个草稿无法恢复。确定要清空吗？</p>
+          <div class="ops">
+            <button type="button" class="btn btn-secondary" id="popCancel">取消</button>
+            <button type="button" class="btn btn-primary is-danger" id="popOk">清空</button>
+          </div>
+        </div>
+      </span>
+      <span class="anchor">
+        <div class="pop" style="position:static;" role="alertdialog" aria-label="常驻气泡确认实例">
+          <p>常驻实例：撤回刚才发送的消息？</p>
+          <div class="ops">
+            <button type="button" class="btn btn-secondary">保留</button>
+            <button type="button" class="btn btn-primary is-danger">撤回</button>
+          </div>
+        </div>
+      </span>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>抽屉</h2>
+    <div class="row opsd"><button type="button" class="btn btn-secondary" id="drawerBtn">查看任务详情</button></div>
+  </section>
+
+  <section class="demo-section">
+    <h2>预览</h2>
+    <div class="pvrow" role="group" aria-label="附件缩略图">
+      <button type="button" class="pvthumb" data-name="架构草图.png" data-meta="PNG · 480 KB · 09-14" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4.5 17.5 5-5 6 5"/></svg>架构草图.png</button>
+      <button type="button" class="pvthumb" data-name="需求清单.txt" data-meta="TXT · 2.1 KB · 昨天" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7l-4-4z"/><path d="M14 3v4h4"/></svg>需求清单.txt</button>
+      <button type="button" class="pvthumb" data-name="评审录音.m4a" data-meta="音频 · 12 分 40 秒 · 周四" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>评审录音.m4a</button>
+    </div>
+    <div class="pvmain">
+      <button type="button" class="pvclose" id="pvClose" aria-label="关闭预览"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <svg class="ico" style="width:48px;height:48px;color:var(--ui-text-tertiary);" id="pvIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4.5 17.5 5-5 6 5"/></svg>
+      <span class="meta" id="pvMeta">架构草图.png · PNG · 480 KB · 09-14</span>
+    </div>
+  </section>
+
+</main>
+
+<div class="mask" id="mask" hidden></div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <h3 id="modalTitle">删除任务「竞品速览」？</h3>
+  <p>任务记录与 3 条日志会一并删除。删除后 7 天内可在回收站恢复，之后无法找回。</p>
+  <div class="ops">
+    <button type="button" class="btn btn-secondary" data-close>取消</button>
+    <button type="button" class="btn btn-primary is-danger" id="modalOk">删除</button>
+  </div>
+</div>
+
+<div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <h3 id="drawerTitle">任务详情 · 会议纪要</h3>
+  <p>周四产品评审会纪要生成与行动项提取。进行中：正在等待你复核第 2 节。</p>
+  <p>创建时间 14:02 · 模型 标准模式</p>
+  <div class="ops" style="margin-top:auto;display:flex;gap:var(--ui-space-3);">
+    <button type="button" class="btn btn-primary" data-close>去复核</button>
+    <button type="button" class="btn btn-secondary" data-close>关闭</button>
+  </div>
+</div>
+
+<div class="modal" id="cmdk" hidden role="dialog" aria-modal="true" aria-label="命令面板">
+  <input class="cmd-input" type="text" id="cmdInput" placeholder="搜索命令…" aria-label="搜索命令"
+         style="height:var(--ui-size-default);padding:0 var(--ui-space-3);background:var(--ui-bg-field);border-radius:var(--ui-radius-sm);margin-bottom:var(--ui-space-3);">
+  <div id="cmdList" class="choice-list" role="listbox" aria-label="命令列表"></div>
+  <p id="cmdEmpty" class="note" hidden>没有匹配的命令——试试「导出」「模型」或清空关键词。</p>
+  <p class="note" style="margin-top:var(--ui-space-3);">↑↓ 选择 · Enter 执行 · Esc 关闭</p>
+</div>
+
+<style>
+#cmdList{max-height:260px;overflow-y:auto;}
+#cmdList .mg{font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);padding:var(--ui-space-2) var(--ui-space-3) var(--ui-space-1);}
+#cmdList .mi[aria-selected="true"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);}
+</style>
+
+<script>
+(function(){
+  /* ---------- 模态/抽屉通用（一层模态、焦点循环、归还） ---------- */
+  var mask=document.getElementById('mask');
+  var opened=null;
+  var background=document.querySelectorAll('.demo-top, .demo-main');
+  function focusables(el){return [].slice.call(el.querySelectorAll('button,input,[href],select,textarea,[tabindex]:not([tabindex="-1"])')).filter(function(x){return !x.disabled&&x.offsetParent!==null;});}
+  function openDialog(el,trigger){
+    if(opened)closeDialog(false);
+    opened={el:el,trigger:trigger};
+    el.hidden=false;mask.hidden=false;document.body.style.overflow='hidden';
+    background.forEach(function(region){region.inert=true;});
+    var f=focusables(el);if(f.length)f[0].focus();
+  }
+  function closeDialog(refocus){
+    if(!opened)return;
+    opened.el.hidden=true;mask.hidden=true;document.body.style.overflow='';
+    background.forEach(function(region){region.inert=false;});
+    if(refocus!==false&&opened.trigger)opened.trigger.focus();
+    opened=null;
+  }
+  mask.addEventListener('click',function(){closeDialog(true);});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&opened)closeDialog(true);
+    if(e.key==='Tab'&&opened){
+      var f=focusables(opened.el);if(!f.length)return;
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openDialog(document.getElementById('cmdk'),document.getElementById('cmdBtn'));document.getElementById('cmdInput').focus();}
+  });
+  document.getElementById('modalBtn').addEventListener('click',function(){openDialog(document.getElementById('modal'),this);});
+  document.getElementById('drawerBtn').addEventListener('click',function(){openDialog(document.getElementById('drawer'),this);});
+  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){closeDialog(true);});});
+  document.getElementById('modalOk').addEventListener('click',function(){closeDialog(true);});
+
+  /* ---------- 菜单 ---------- */
+  var mb=document.getElementById('menuBtn'),mp=document.getElementById('menuPanel');
+  function closeMenu(rf){mp.hidden=true;mb.setAttribute('aria-expanded','false');if(rf)mb.focus();}
+  mb.addEventListener('click',function(e){e.stopPropagation();var open=mp.hidden;mp.hidden=!open;mb.setAttribute('aria-expanded',String(open));if(open)mp.querySelector('.mi').focus();});
+  mp.addEventListener('keydown',function(e){
+    var items=[].slice.call(mp.querySelectorAll('.mi'));var i=items.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'){e.preventDefault();items[Math.min(i+1,items.length-1)].focus();}
+    else if(e.key==='ArrowUp'){e.preventDefault();items[Math.max(i-1,0)].focus();}
+    else if(e.key==='Escape'){e.preventDefault();closeMenu(true);}
+  });
+  document.addEventListener('click',function(e){if(!mp.hidden&&!mp.contains(e.target)&&e.target!==mb)closeMenu(false);});
+
+  /* ---------- 命令面板 ---------- */
+  var CMDS=[
+    {g:'会话',name:'导出当前会话为 Markdown'},
+    {g:'会话',name:'重命名当前会话'},
+    {g:'会话',name:'归档当前会话'},
+    {g:'模型',name:'切换到 快速模式（低延迟）'},
+    {g:'模型',name:'切换到 深入模式（复杂推理）'},
+    {g:'任务',name:'从模板新建周报任务'}
+  ];
+  var cmdList=document.getElementById('cmdList'),cmdInput=document.getElementById('cmdInput'),cmdEmpty=document.getElementById('cmdEmpty');
+  function renderCmds(q){
+    q=(q||'').trim().toLowerCase();
+    cmdList.innerHTML='';
+    var hits=CMDS.filter(function(c){return !q||c.name.toLowerCase().indexOf(q)>=0||c.g.toLowerCase().indexOf(q)>=0;});
+    cmdEmpty.hidden=hits.length>0;
+    var lastG=null;
+    hits.forEach(function(c,idx){
+      if(c.g!==lastG){lastG=c.g;var h=document.createElement('div');h.className='mg';h.textContent=c.g;cmdList.appendChild(h);}
+      var b=document.createElement('button');b.type='button';b.className='mi';b.setAttribute('role','option');b.textContent=c.name;
+      if(idx===0)b.setAttribute('aria-selected','true');
+      b.addEventListener('click',function(){closeDialog(true);});
+      cmdList.appendChild(b);
+    });
+  }
+  cmdInput.addEventListener('input',function(){renderCmds(cmdInput.value);});
+  cmdInput.addEventListener('keydown',function(e){
+    var opts=[].slice.call(cmdList.querySelectorAll('[role="option"]'));if(!opts.length)return;
+    var i=opts.findIndex(function(o){return o.getAttribute('aria-selected')==='true';});
+    if(e.key==='ArrowDown'){e.preventDefault();if(i>=0)opts[i].setAttribute('aria-selected','false');opts[Math.min(i+1,opts.length-1)].setAttribute('aria-selected','true');}
+    else if(e.key==='ArrowUp'){e.preventDefault();if(i>=0)opts[i].setAttribute('aria-selected','false');opts[Math.max(i-1,0)].setAttribute('aria-selected','true');}
+    else if(e.key==='Enter'){e.preventDefault();closeDialog(true);}
+  });
+  document.getElementById('cmdBtn').addEventListener('click',function(){openDialog(document.getElementById('cmdk'),this);cmdInput.value='';renderCmds('');document.getElementById('cmdInput').focus();});
+
+  /* ---------- Tooltip ---------- */
+  var tb=document.getElementById('tipBtn'),tp=document.getElementById('tipPanel');
+  function showTip(v){tp.hidden=!v;}
+  tb.addEventListener('mouseenter',function(){showTip(true);});
+  tb.addEventListener('mouseleave',function(){showTip(false);});
+  tb.addEventListener('focus',function(){showTip(true);});
+  tb.addEventListener('blur',function(){showTip(false);});
+
+  /* ---------- 气泡确认 ---------- */
+  var pb=document.getElementById('popBtn'),pp=document.getElementById('popPanel');
+  pb.addEventListener('click',function(e){e.stopPropagation();var open=pp.hidden;pp.hidden=!open;pb.setAttribute('aria-expanded',String(open));if(open)document.getElementById('popCancel').focus();});
+  document.getElementById('popCancel').addEventListener('click',function(){pp.hidden=true;pb.setAttribute('aria-expanded','false');pb.focus();});
+  document.getElementById('popOk').addEventListener('click',function(){pp.hidden=true;pb.setAttribute('aria-expanded','false');pb.focus();});
+  document.addEventListener('click',function(e){if(!pp.hidden&&!pp.contains(e.target)&&e.target!==pb){pp.hidden=true;pb.setAttribute('aria-expanded','false');}});
+
+  /* ---------- 预览 ---------- */
+  var thumbs=[].slice.call(document.querySelectorAll('.pvthumb'));
+  var pvMeta=document.getElementById('pvMeta'),pvIcon=document.getElementById('pvIcon');
+  var ICONS={
+    img:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4.5 17.5 5-5 6 5"/>',
+    file:'<path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7l-4-4z"/><path d="M14 3v4h4"/>',
+    audio:'<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>'
+  };
+  thumbs.forEach(function(t){
+    t.addEventListener('click',function(){
+      thumbs.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      t.setAttribute('aria-pressed','true');
+      pvMeta.textContent=t.dataset.name+' · '+t.dataset.meta;
+      pvIcon.innerHTML=t.dataset.name.indexOf('.png')>=0?ICONS.img:t.dataset.name.indexOf('.m4a')>=0?ICONS.audio:ICONS.file;
+    });
+  });
+  document.getElementById('pvClose').addEventListener('click',function(){pvMeta.textContent='预览已关闭——点击缩略图重新打开';});
+})();
+</script>
+</body>
+</html>
