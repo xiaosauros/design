@@ -12,16 +12,8 @@
 .field{display:flex;flex-direction:column;gap:var(--ui-space-2);min-width:0;}
 .field>label,.flabel{font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);}
 .hint{font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);}
-.input{height:var(--ui-size-default);padding:0 var(--ui-space-3);background:var(--ui-bg-field);border-radius:var(--ui-radius-sm);transition:background-color var(--ui-dur-fast) var(--ui-ease-out);}
-.input:focus{background:var(--ui-bg-field-focus);}
-.input[aria-invalid="true"]{background:var(--ui-danger-bg);}
-.fmsg{font-size:var(--ui-fs-xs);color:var(--ui-danger-text);}
-.actions{display:flex;flex-wrap:wrap;gap:var(--ui-space-3);padding-top:var(--ui-space-2);}
+.actions{display:flex;flex-wrap:wrap;gap:var(--ui-space-3);padding-top:var(--ui-space-5);}
 .actions .btn{min-inline-size:calc(var(--ui-space-7) * 2);}
-.switch{width:40px;height:22px;border-radius:var(--ui-radius-full);background:var(--ui-bg-field);position:relative;flex:none;transition:background-color var(--ui-dur-base) var(--ui-ease-out);}
-.switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:var(--ui-radius-full);background:var(--ui-bg-surface);box-shadow:var(--ui-shadow-overlay);transition:transform var(--ui-dur-base) var(--ui-ease-out);}
-.switch[aria-checked="true"]{background:var(--ui-color-primary);}
-.switch[aria-checked="true"]::after{transform:translateX(18px);}
 /* 复杂表单 */
 .complex{max-width:760px;display:flex;flex-direction:column;gap:var(--ui-space-6);}
 .fgroup{display:flex;flex-direction:column;gap:var(--ui-space-4);}
@@ -31,8 +23,6 @@
 @media (max-width:700px){.cols{grid-template-columns:1fr;}}
 .member{display:flex;align-items:center;gap:var(--ui-space-3);}
 .member .input{flex:1;min-width:0;}
-.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:var(--ui-size-compact);height:var(--ui-size-compact);border-radius:var(--ui-radius-sm);color:var(--ui-text-secondary);flex:none;}
-.iconbtn:hover{background:var(--ui-bg-hover);color:var(--ui-text-primary);}
 .ico{width:var(--ui-size-icon-md);height:var(--ui-size-icon-md);flex:none;}
 .ico-sm{width:var(--ui-size-icon-sm);height:var(--ui-size-icon-sm);flex:none;}
 .addrow{align-self:flex-start;font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);background:transparent;border:0;display:inline-flex;align-items:center;gap:var(--ui-space-1);padding:var(--ui-space-1) var(--ui-space-2);border-radius:var(--ui-radius-sm);}
@@ -109,12 +99,12 @@
           <div class="member">
             <input class="input" type="text" value="lin@team.example" aria-label="成员邮箱">
             <input class="input" type="text" value="管理员" aria-label="角色" style="max-width:120px;">
-            <button type="button" class="iconbtn" aria-label="移除成员 lin@team.example"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/><path d="M7 7l1 13h8l1-13"/><path d="M10 11v5M14 11v5"/></svg></button>
+            <button type="button" class="ibtn ibtn-compact" aria-label="移除成员 lin@team.example"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/><path d="M7 7l1 13h8l1-13"/><path d="M10 11v5M14 11v5"/></svg></button>
           </div>
           <div class="member">
             <input class="input" type="text" value="wei#team.example" aria-label="成员邮箱" aria-invalid="true" aria-describedby="mailmsg">
             <input class="input" type="text" value="成员" aria-label="角色" style="max-width:120px;">
-            <button type="button" class="iconbtn" aria-label="移除成员 wei#team.example"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/><path d="M7 7l1 13h8l1-13"/><path d="M10 11v5M14 11v5"/></svg></button>
+            <button type="button" class="ibtn ibtn-compact" aria-label="移除成员 wei#team.example"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/><path d="M7 7l1 13h8l1-13"/><path d="M10 11v5M14 11v5"/></svg></button>
           </div>
         </div>
         <span class="fmsg" id="mailmsg">wei#team.example 不是有效邮箱——应包含 @，例如 wei@team.example</span>
@@ -140,7 +130,7 @@
         </div>
       </div>
 
-      <div class="actions" style="border-top:var(--ui-border-w) solid var(--ui-border);padding-top:var(--ui-space-5);">
+      <div class="actions">
         <button type="submit" class="btn btn-primary">保存设置</button>
         <button type="button" class="btn btn-ghost">取消</button>
         <span class="footnote" style="margin-left:auto;">修改即时生效于新会话</span>
@@ -160,12 +150,12 @@
   });
   document.getElementById('addmember').addEventListener('click',function(){
     var row=document.createElement('div');row.className='member';
-    row.innerHTML='<input class="input" type="text" placeholder="name@team.example" aria-label="成员邮箱"><input class="input" type="text" value="成员" aria-label="角色" style="max-width:120px;"><button type="button" class="iconbtn" aria-label="移除成员"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/><path d="M7 7l1 13h8l1-13"/><path d="M10 11v5M14 11v5"/></svg></button>';
-    row.querySelector('.iconbtn').addEventListener('click',function(){row.remove();});
+    row.innerHTML='<input class="input" type="text" placeholder="name@team.example" aria-label="成员邮箱"><input class="input" type="text" value="成员" aria-label="角色" style="max-width:120px;"><button type="button" class="ibtn ibtn-compact" aria-label="移除成员"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/><path d="M7 7l1 13h8l1-13"/><path d="M10 11v5M14 11v5"/></svg></button>';
+    row.querySelector('.ibtn').addEventListener('click',function(){row.remove();});
     document.getElementById('members').appendChild(row);
     row.querySelector('input').focus();
   });
-  document.querySelectorAll('#members .iconbtn').forEach(function(b){b.addEventListener('click',function(){b.closest('.member').remove();});});
+  document.querySelectorAll('#members .ibtn').forEach(function(b){b.addEventListener('click',function(){b.closest('.member').remove();});});
 })();
 </script>
 </body>

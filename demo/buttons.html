@@ -15,9 +15,6 @@
 .spin .trk{fill:none;stroke:var(--ui-focus-ring-color);stroke-width:3;}
 .spin .arc{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:42 57;}
 @keyframes spin{to{transform:rotate(360deg);}}
-.ibtn{display:inline-flex;align-items:center;justify-content:center;width:var(--ui-size-default);height:var(--ui-size-default);border-radius:var(--ui-radius-md);color:var(--ui-text-secondary);transition:background-color var(--ui-dur-fast) var(--ui-ease-out),color var(--ui-dur-fast) var(--ui-ease-out);}
-.ibtn:not(:disabled):hover{background:var(--ui-bg-hover);color:var(--ui-text-primary);}
-.ibtn:disabled{color:var(--ui-text-disabled);background:transparent;cursor:not-allowed;}
 .bgroup{display:inline-flex;background:var(--ui-bg-field);border-radius:var(--ui-radius-md);padding:2px;gap:2px;}
 .bgroup button{height:var(--ui-size-compact);padding:0 var(--ui-space-3);border-radius:var(--ui-radius-sm);font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);}
 .bgroup button[aria-checked="true"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);}

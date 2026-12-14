@@ -16,7 +16,7 @@
 .topnav .links{display:flex;gap:var(--ui-space-1);flex:1;}
 .topnav .links a{height:var(--ui-size-compact);display:inline-flex;align-items:center;padding:0 var(--ui-space-3);border-radius:var(--ui-radius-md);font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);}
 .topnav .links a:hover{background:var(--ui-bg-hover);color:var(--ui-text-primary);}
-.topnav .links a[aria-current="page"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);font-weight:500;}
+.topnav .links a[aria-current="page"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);}
 .topnav .ops{display:flex;gap:var(--ui-space-2);}
 @media (max-width:700px){.topnav .links{display:none;}.topnav .menu-toggle{display:inline-flex !important;}}
 .menu-toggle{display:none;align-items:center;justify-content:center;width:var(--ui-size-compact);height:var(--ui-size-compact);border-radius:var(--ui-radius-md);color:var(--ui-text-secondary);position:relative;}
@@ -24,17 +24,17 @@
 .mnav{position:absolute;top:calc(100% + 4px);right:0;background:var(--ui-bg-overlay);border-radius:var(--ui-radius-md);box-shadow:var(--ui-shadow-overlay);padding:var(--ui-space-1);min-width:160px;z-index:var(--ui-z-dropdown);}
 .mnav a{height:var(--ui-size-compact);display:flex;align-items:center;padding:0 var(--ui-space-3);border-radius:var(--ui-radius-sm);font-size:var(--ui-fs-sm);color:var(--ui-text-primary);}
 .mnav a:hover{background:var(--ui-bg-hover);}
-.mnav a[aria-current="page"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);font-weight:500;}
+.mnav a[aria-current="page"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);}
 /* 侧栏 */
-.side{display:flex;background:var(--ui-bg-canvas);border-radius:var(--ui-radius-lg);overflow:hidden;min-height:300px;}
-.sidebar{width:220px;background:var(--ui-bg-canvas);padding:var(--ui-space-4);display:flex;flex-direction:column;gap:var(--ui-space-1);}
-.sidegroup{font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);padding:var(--ui-space-3) var(--ui-space-2) var(--ui-space-1);letter-spacing:.04em;}
+.side{display:flex;background:var(--ui-bg-surface);border-radius:var(--ui-radius-lg);overflow:hidden;min-height:300px;}
+.sidebar{width:220px;background:var(--ui-bg-surface);padding:var(--ui-space-4);display:flex;flex-direction:column;gap:var(--ui-space-1);}
+.sidegroup{font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);padding:var(--ui-space-3) var(--ui-space-2) var(--ui-space-1);}
 .sitem{display:flex;align-items:center;gap:var(--ui-space-2);height:var(--ui-size-default);padding:0 var(--ui-space-2);border-radius:var(--ui-radius-md);font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);cursor:pointer;transition:background-color var(--ui-dur-fast) var(--ui-ease-out);}
 .sitem:hover{background:var(--ui-bg-hover);color:var(--ui-text-primary);}
-.sitem[aria-current="true"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);font-weight:500;}
+.sitem[aria-current="page"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);}
 .sitem .cnt{margin-left:auto;font-family:var(--ui-font-mono);font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);}
 .sitem .run{width:6px;height:6px;border-radius:var(--ui-radius-full);background:var(--ui-success-text);flex:none;}
-.sidemain{flex:1;background:var(--ui-bg-surface);padding:var(--ui-space-4);display:flex;align-items:flex-start;}
+.sidemain{flex:1;background:var(--ui-bg-canvas);padding:var(--ui-space-4);display:flex;align-items:flex-start;}
 /* 标签页 */
 .tabs [role="tab"]{height:var(--ui-size-default);padding:0 var(--ui-space-4);border-radius:var(--ui-radius-md);font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);transition:background-color var(--ui-dur-fast) var(--ui-ease-out),color var(--ui-dur-fast) var(--ui-ease-out);}
 .tabs [role="tab"][aria-selected="true"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);}
@@ -52,14 +52,14 @@
 .crumbs a{color:var(--ui-text-secondary);padding:var(--ui-space-1) var(--ui-space-2);border-radius:var(--ui-radius-sm);}
 .crumbs a:hover{background:var(--ui-bg-hover);color:var(--ui-text-primary);}
 .crumbs .sep{color:var(--ui-text-tertiary);}
-.crumbs [aria-current="page"]{color:var(--ui-text-primary);font-weight:500;}
+.crumbs [aria-current="page"]{color:var(--ui-text-primary);}
 /* 步骤条 */
 .steps{display:flex;align-items:center;gap:var(--ui-space-2);flex-wrap:wrap;}
 .step{display:flex;align-items:center;gap:var(--ui-space-2);font-size:var(--ui-fs-sm);color:var(--ui-text-tertiary);}
 .step .dot{width:24px;height:24px;border-radius:var(--ui-radius-full);background:var(--ui-bg-field);display:flex;align-items:center;justify-content:center;font-family:var(--ui-font-mono);font-size:var(--ui-fs-xs);color:var(--ui-text-tertiary);flex:none;}
 .step.done{color:var(--ui-text-secondary);}
 .step.done .dot{background:var(--ui-success-bg);color:var(--ui-success-text);}
-.step.now{color:var(--ui-color-primary);font-weight:500;}
+.step.now{color:var(--ui-color-primary);}
 .step.now .dot{background:var(--ui-color-primary);color:var(--ui-text-inverse);}
 .step-line{width:32px;height:var(--ui-border-w);background:var(--ui-border);}
 </style>
@@ -105,7 +105,7 @@
     <div class="side">
       <nav class="sidebar" aria-label="工作区导航示例">
         <span class="sidegroup">会话</span>
-        <a href="#" class="sitem" aria-current="true">进行中的会话<span class="cnt">3</span></a>
+        <a href="#" class="sitem" aria-current="page">进行中的会话<span class="cnt">3</span></a>
         <a href="#" class="sitem">本周归档<span class="cnt">12</span></a>
         <a href="#" class="sitem">全部<span class="cnt">86</span></a>
         <span class="sidegroup">自动化</span>
@@ -155,9 +155,9 @@
   <section class="demo-section">
     <h2>步骤条</h2>
     <ol class="steps">
-      <li class="step done"><span class="dot"><svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>整理素材</li>
+      <li class="step done"><span class="dot"><svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>整理素材</li>
       <li class="step-line" role="presentation"></li>
-      <li class="step done"><span class="dot"><svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>生成初稿</li>
+      <li class="step done"><span class="dot"><svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>生成初稿</li>
       <li class="step-line" role="presentation"></li>
       <li class="step now"><span class="dot" aria-current="step">3</span>人工复核</li>
       <li class="step-line" role="presentation"></li>

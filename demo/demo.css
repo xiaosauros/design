@@ -6,6 +6,7 @@
 .theme-switch button{height:var(--ui-size-compact);padding:0 var(--ui-space-3);border-radius:var(--ui-radius-md);font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);}
 .theme-switch button[aria-pressed="true"]{background:var(--ui-bg-selected);color:var(--ui-color-primary);}
 .demo-main{max-width:1080px;margin:0 auto;padding:var(--ui-space-6) var(--ui-space-5);}
+.demo-main--narrow{max-width:760px;}
 .demo-section{margin-bottom:var(--ui-space-7);min-width:0;}
 .demo-section>h2{font-size:var(--ui-fs-xl);margin-bottom:var(--ui-space-4);}
 .demo-section>p{font-size:var(--ui-fs-sm);color:var(--ui-text-tertiary);margin-bottom:var(--ui-space-4);}
@@ -25,8 +26,38 @@
 .btn-compact{height:var(--ui-size-compact);padding:0 var(--ui-space-3);font-size:var(--ui-fs-sm);}
 .btn-large{height:var(--ui-size-large);padding:0 var(--ui-space-5);font-size:var(--ui-fs-lg);}
 .btn.is-focus{outline:var(--ui-focus-width) solid var(--ui-color-primary);outline-offset:calc(-1 * var(--ui-focus-width));}
+
+/* 公共输入 */
+.input,.textarea{background:var(--ui-bg-field);border-radius:var(--ui-radius-sm);transition:background-color var(--ui-dur-fast) var(--ui-ease-out);}
+.input{height:var(--ui-size-default);padding:0 var(--ui-space-3);}
+.textarea{padding:var(--ui-space-2) var(--ui-space-3);min-height:72px;line-height:var(--ui-lh-normal);}
+.input:focus,.textarea:focus{background:var(--ui-bg-field-focus);}
+:is(.input,.textarea)[aria-invalid="true"]{background:var(--ui-danger-bg);}
+.input:disabled,.textarea:disabled{background:var(--ui-bg-disabled);color:var(--ui-text-disabled);cursor:not-allowed;}
+.field-error,.fmsg{font-size:var(--ui-fs-xs);color:var(--ui-danger-text);}
+
+/* 开关 */
+.switch{width:40px;height:22px;border-radius:var(--ui-radius-full);background:var(--ui-bg-field);position:relative;flex:none;transition:background-color var(--ui-dur-base) var(--ui-ease-out);}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:var(--ui-radius-full);background:var(--ui-bg-surface);box-shadow:var(--ui-shadow-overlay);transition:transform var(--ui-dur-base) var(--ui-ease-out);}
+.switch[aria-checked="true"]{background:var(--ui-color-primary);}
+.switch[aria-checked="true"]::after{transform:translateX(18px);}
+.switch:disabled{background:var(--ui-bg-disabled);cursor:not-allowed;}
 .switch[aria-checked="true"]:focus-visible{outline-color:var(--ui-text-inverse);}
 :is(.input,.textarea)[aria-invalid="true"]:focus-visible{outline-color:var(--ui-danger-text);}
+
+/* 图标按钮：工具栏默认 34，行内紧凑 28 */
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:var(--ui-size-default);height:var(--ui-size-default);border-radius:var(--ui-radius-md);color:var(--ui-text-secondary);flex:none;transition:background-color var(--ui-dur-fast) var(--ui-ease-out),color var(--ui-dur-fast) var(--ui-ease-out);}
+.ibtn-compact{width:var(--ui-size-compact);height:var(--ui-size-compact);border-radius:var(--ui-radius-sm);}
+.ibtn:not(:disabled):hover{background:var(--ui-bg-hover);color:var(--ui-text-primary);}
+.ibtn:disabled{color:var(--ui-text-disabled);background:transparent;cursor:not-allowed;}
+
+/* 进度条 */
+.bar{height:var(--ui-space-1);border-radius:var(--ui-radius-full);background:var(--ui-bg-field);overflow:hidden;}
+.bar i{display:block;height:100%;background:var(--ui-color-primary);border-radius:var(--ui-radius-full);}
+
+/* 浮层宽度公式 */
+.modal-panel{width:min(420px,calc(100% - var(--ui-space-6)));}
+
 @media (max-width: 480px) {
   .demo-top, .demo-main { padding-inline: var(--ui-space-4); }
   .theme-switch { flex-wrap: wrap; }

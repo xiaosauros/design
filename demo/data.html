@@ -29,21 +29,19 @@ tbody tr:hover{background:var(--ui-bg-hover);}
 td.num{text-align:right;font-family:var(--ui-font-mono);font-variant-numeric:tabular-nums;}
 td .long{display:inline-block;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;color:var(--ui-text-secondary);}
 .rowops{display:flex;gap:var(--ui-space-1);}
-.rowops button{height:var(--ui-size-compact);padding:0 var(--ui-space-2);border-radius:var(--ui-radius-sm);font-size:var(--ui-fs-xs);color:var(--ui-text-secondary);}
-.rowops button:hover{background:var(--ui-bg-hover);color:var(--ui-text-primary);}
-.rowops button:not(.stop){background:transparent;border:0;}
-.rowops button:not(.stop):not(:disabled):hover{background:var(--ui-bg-hover);color:var(--ui-text-secondary);}
-.rowops button:not(.stop):not(:disabled):active{background:var(--ui-bg-selected);}
-.rowops button:not(.stop):disabled{background:transparent;color:var(--ui-text-disabled);}
+.rowops button{height:var(--ui-size-compact);padding:0 var(--ui-space-2);border-radius:var(--ui-radius-sm);font-size:var(--ui-fs-xs);color:var(--ui-text-secondary);background:transparent;border:0;}
+.rowops button:not(:disabled):hover{background:var(--ui-bg-hover);color:var(--ui-text-primary);}
+.rowops button:not(:disabled):active{background:var(--ui-bg-selected);}
+.rowops button:disabled{background:transparent;color:var(--ui-text-disabled);}
+.rowops button.is-danger:not(:disabled):hover{background:var(--ui-danger-hover);color:var(--ui-danger-text);}
+.rowops button.is-danger:not(:disabled):active{background:var(--ui-danger-active);color:var(--ui-danger-text);}
 /* 空态 */
 .empties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ui-space-4);}
 @media (max-width:700px){.empties{grid-template-columns:1fr;}}
-.empty{display:flex;flex-direction:column;align-items:center;gap:var(--ui-space-2);background:var(--ui-bg-canvas);border-radius:var(--ui-radius-md);padding:var(--ui-space-6) var(--ui-space-4);text-align:center;}
-.empty .ico{width:32px;height:32px;color:var(--ui-text-tertiary);}
+.empty{display:flex;flex-direction:column;align-items:center;gap:var(--ui-space-3);background:var(--ui-bg-surface);border-radius:var(--ui-radius-md);padding:var(--ui-space-6) var(--ui-space-4);text-align:center;}
+.empty .ico{width:var(--ui-size-icon-lg);height:var(--ui-size-icon-lg);color:var(--ui-text-tertiary);}
 .empty strong{font-size:var(--ui-fs-md);font-weight:500;}
 .empty span{font-size:var(--ui-fs-sm);color:var(--ui-text-tertiary);max-width:36ch;}
-.empty a{font-size:var(--ui-fs-sm);color:var(--ui-color-primary);padding:var(--ui-space-1) var(--ui-space-2);border-radius:var(--ui-radius-sm);min-width:120px;display:inline-flex;align-items:center;justify-content:center;}
-.empty a:hover{background:var(--ui-bg-hover);}
 /* 骨架 */
 .sk{background:var(--ui-bg-field);border-radius:var(--ui-radius-sm);animation:pulse 1.4s var(--ui-ease-inout) infinite;}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.55;}}
@@ -113,7 +111,7 @@ td .long{display:inline-block;max-width:220px;white-space:nowrap;overflow:hidden
         <thead><tr><th>任务</th><th>会话</th><th>状态</th><th style="text-align:right;">耗时</th><th style="text-align:right;">Token</th><th>操作</th></tr></thead>
         <tbody>
           <tr><td>周报整理</td><td><span class="long">增长团队 · 11 月第 2 周周报与数据摘要整理会话</span></td><td><span class="badge ok">已完成</span></td><td class="num">4m 12s</td><td class="num">18,204</td><td><span class="rowops"><button type="button">查看</button><button type="button">导出</button></span></td></tr>
-          <tr><td>会议纪要</td><td><span class="long">周四产品评审会纪要生成与行动项提取</span></td><td><span class="badge brand">进行中</span></td><td class="num">1m 03s</td><td class="num">6,540</td><td><span class="rowops"><button type="button">查看</button><button type="button" class="stop">停止</button></span></td></tr>
+          <tr><td>会议纪要</td><td><span class="long">周四产品评审会纪要生成与行动项提取</span></td><td><span class="badge brand">进行中</span></td><td class="num">1m 03s</td><td class="num">6,540</td><td><span class="rowops"><button type="button">查看</button><button type="button" class="is-danger">停止</button></span></td></tr>
           <tr><td>竞品速览</td><td><span class="long">三家竞品最近一季更新要点速览与对比初稿</span></td><td><span class="badge danger">失败</span></td><td class="num">0m 41s</td><td class="num">1,102</td><td><span class="rowops"><button type="button">日志</button><button type="button">重试</button></span></td></tr>
         </tbody>
       </table>
@@ -126,22 +124,22 @@ td .long{display:inline-block;max-width:220px;white-space:nowrap;overflow:hidden
       <div class="empty">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 5.5h13.6l2.7 8v4a1.5 1.5 0 0 1-1.5 1.5H4a1.5 1.5 0 0 1-1.5-1.5v-4l2.7-8z"/><path d="M3 13.5h4.8l1.4 2.5h5.6l1.4-2.5H21"/></svg>
         <strong>任务清单还是空的</strong><span>在会话里让助手创建任务，或者从模板库挑一个现成流程。</span>
-        <a href="#">从模板新建</a>
+        <a class="btn btn-primary btn-large" href="#">从模板新建</a>
       </div>
       <div class="empty">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.82A6.5 6.5 0 0 1 17.18 13M13 17.18A6.5 6.5 0 0 1 4.82 9M3.5 3.5l17 17"/></svg>
         <strong>没有匹配的结果</strong><span>换个更短的关键词，或清掉筛选条件再试。</span>
-        <a href="#">清除筛选</a>
+        <a class="btn btn-primary btn-large" href="#">清除筛选</a>
       </div>
       <div class="empty">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2"/></svg>
         <strong>这个归档区已加密</strong><span>需要管理员授权才能查看，你可以申请临时访问。</span>
-        <a href="#">申请访问</a>
+        <a class="btn btn-primary btn-large" href="#">申请访问</a>
       </div>
       <div class="empty">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5a15 15 0 0 1 6-3.6M15.5 5.9a15 15 0 0 1 6 3.6"/><path d="M6 13.5a10 10 0 0 1 3-2M15 11.5a10 10 0 0 1 3 2"/><path d="M9.5 17a5 5 0 0 1 5 0"/><path d="M12 20h.01"/><path d="M4 4l16 16"/></svg>
         <strong>连接已断开</strong><span>网络中断后本地草稿已保存，恢复后点重试继续。</span>
-        <a href="#">重试连接</a>
+        <a class="btn btn-primary btn-large" href="#">重试连接</a>
       </div>
     </div>
   </section>
@@ -182,8 +180,8 @@ td .long{display:inline-block;max-width:220px;white-space:nowrap;overflow:hidden
   <section class="demo-section">
     <h2>时间线</h2>
     <div class="tl" style="max-width:520px;">
-      <div class="ti done"><span class="nd"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><h4>读取 3 个上下文文件</h4><p>14:02 · 1.2s</p></div></div>
-      <div class="ti done"><span class="nd"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><h4>生成周报初稿</h4><p>14:03 · 38s</p></div></div>
+      <div class="ti done"><span class="nd"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><h4>读取 3 个上下文文件</h4><p>14:02 · 1.2s</p></div></div>
+      <div class="ti done"><span class="nd"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><h4>生成周报初稿</h4><p>14:03 · 38s</p></div></div>
       <div class="ti now"><span class="nd"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></span><div><h4>等待你复核第 2 节</h4><p>进行中 · 预计还需 2 项确认</p></div></div>
       <div class="ti fail"><span class="nd"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><h4>导出 PDF 失败</h4><p>14:05 · 磁盘空间不足——清理后可重试</p></div></div>
     </div>

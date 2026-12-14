@@ -9,7 +9,6 @@
   <script src="./theme.js" defer></script>
   <script src="./product.js" defer></script>
   <style>
-    .demo-main { max-width: 760px; }
     .workspace { background: var(--ui-bg-surface); border-radius: var(--ui-radius-lg); padding: var(--ui-space-5); }
     .task-tools, .task-row, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ui-space-2); }
     .task-tools { justify-content: space-between; margin-bottom: var(--ui-space-5); }
@@ -21,14 +20,11 @@
     .task-label { font-size: var(--ui-fs-xs); color: var(--ui-text-secondary); }
     .task-label.done { color: var(--ui-success-text); }
     .empty { padding-block: var(--ui-space-5); color: var(--ui-text-secondary); }
-    dialog { width: min(420px, calc(100% - var(--ui-space-6))); max-height: calc(100dvh - var(--ui-space-6)); border: 0; border-radius: var(--ui-radius-lg); padding: var(--ui-space-5); background: var(--ui-bg-overlay); color: var(--ui-text-primary); box-shadow: var(--ui-shadow-float); }
+    dialog.modal-panel { max-height: calc(100dvh - var(--ui-space-6)); border: 0; border-radius: var(--ui-radius-lg); padding: var(--ui-space-5); background: var(--ui-bg-overlay); color: var(--ui-text-primary); box-shadow: var(--ui-shadow-float); }
     dialog::backdrop { background: var(--ui-bg-mask); }
     dialog h2 { font-size: var(--ui-fs-xl); margin-bottom: var(--ui-space-4); }
     .field { display: grid; gap: var(--ui-space-2); }
-    .input { width: 100%; min-height: var(--ui-size-default); padding: var(--ui-space-2) var(--ui-space-3); background: var(--ui-bg-field); border-radius: var(--ui-radius-sm); }
-    .input:focus { background: var(--ui-bg-field-focus); }
-    .input[aria-invalid="true"] { background: var(--ui-danger-bg); }
-    .field-error { color: var(--ui-danger-text); }
+    .input { width: 100%; }
     .actions { justify-content: flex-end; margin-top: var(--ui-space-5); }
     @media (max-width: 480px) { .workspace { padding: var(--ui-space-4); } }
     @media (pointer: coarse) { .input { min-height: var(--ui-size-touch); } }
@@ -46,7 +42,7 @@
       <button type="button" data-t="system" aria-pressed="false">系统</button>
     </div>
   </header>
-  <main class="demo-main">
+  <main class="demo-main demo-main--narrow">
     <p class="demo-notice">设计演示，使用示例数据。更改在刷新后重置。</p>
     <section class="workspace" aria-labelledby="tasks-title">
       <div class="task-tools">
@@ -63,7 +59,7 @@
       <p class="sr-only" id="update" role="status"></p>
     </section>
   </main>
-  <dialog id="task-dialog" aria-labelledby="dialog-title">
+  <dialog id="task-dialog" class="modal-panel" aria-labelledby="dialog-title">
     <h2 id="dialog-title">新建任务</h2>
     <form id="task-form" novalidate>
       <div class="field">

@@ -12,7 +12,7 @@
 .ico{width:var(--ui-size-icon-md);height:var(--ui-size-icon-md);flex:none;}
 .ico-sm{width:var(--ui-size-icon-sm);height:var(--ui-size-icon-sm);flex:none;}
 /* Toast —— 统一手法：中性容器 + 行首状态色图标 + 状态文字 */
-.toast{display:flex;align-items:center;gap:var(--ui-space-3);width:320px;max-width:calc(100vw - 48px);background:var(--ui-bg-overlay);border-radius:var(--ui-radius-md);box-shadow:var(--ui-shadow-float);padding:var(--ui-space-3) var(--ui-space-4);}
+.toast{display:flex;align-items:center;gap:var(--ui-space-3);width:320px;max-width:calc(100% - var(--ui-space-6));background:var(--ui-bg-overlay);border-radius:var(--ui-radius-md);box-shadow:var(--ui-shadow-float);padding:var(--ui-space-3) var(--ui-space-4);}
 .toast.ok .t-ico{color:var(--ui-success-text);}
 .toast.err .t-ico{color:var(--ui-danger-text);}
 .toast strong{display:block;font-size:var(--ui-fs-sm);font-weight:500;}
@@ -25,7 +25,7 @@
 .static-toasts{display:flex;flex-direction:column;gap:var(--ui-space-2);background:var(--ui-bg-canvas);border-radius:var(--ui-radius-md);padding:var(--ui-space-4);align-items:flex-start;}
 /* 进度 */
 .prog{display:flex;align-items:center;gap:var(--ui-space-3);max-width:420px;}
-.bar{flex:1;height:6px;border-radius:var(--ui-radius-full);background:var(--ui-bg-field);overflow:hidden;}
+.bar{flex:1;}
 .bar i{display:block;height:100%;background:var(--ui-color-primary);border-radius:var(--ui-radius-full);transition:width 0s;}
 .bar .indet{width:40%;border-radius:var(--ui-radius-full);background:var(--ui-focus-ring-color);animation:slide 1.4s var(--ui-ease-inout) infinite;}
 @keyframes slide{0%{transform:translateX(-100%);}100%{transform:translateX(350%);}}
@@ -36,7 +36,7 @@
 .alert strong{font-weight:500;}
 .alert span{color:inherit;opacity:1;}
 .alert .x{margin-left:auto;width:var(--ui-size-compact);height:var(--ui-size-compact);border-radius:var(--ui-radius-sm);display:flex;align-items:center;justify-content:center;color:inherit;flex:none;}
-.alert .x:hover{background:var(--ui-bg-surface);}
+.alert .x:hover{background:var(--ui-bg-hover);}
 .alert.ok{background:var(--ui-success-bg);color:var(--ui-success-text);}
 .alert.warn{background:var(--ui-warn-bg);color:var(--ui-warn-text);}
 .alert.err{background:var(--ui-danger-bg);color:var(--ui-danger-text);}
