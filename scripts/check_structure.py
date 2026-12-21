@@ -164,6 +164,29 @@ def check_icon_previews(problems):
         return [(child.tag.split('}')[-1], child.attrib, geometry(child)) for child in element]
 
     visual_attrs = ('viewBox', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin')
+    tokens_path = DESIGN_DIR / 'tokens.css'
+    if tokens_path.is_file():
+        stroke = re.search(r'--ui-icon-stroke-width\s*:\s*(\d+(?:\.\d+)?)\s*;', tokens_path.read_text(encoding='utf-8'))
+        if stroke is None:
+            problems.append(f'{tokens_path}: 缺少无单位的图标线宽 Token')
+        else:
+            expected = {
+                'viewBox': '0 0 24 24', 'fill': 'none', 'stroke': 'currentColor',
+                'stroke-width': stroke.group(1), 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+            }
+            for symbol in symbols:
+                if any(symbol.get(attr) != value for attr, value in expected.items()):
+                    problems.append(f'{ICON_FILE.name}: {symbol.get("id")} 未使用统一细线图标绘制属性')
+            allowed = {stroke.group(1), 'var(--ui-icon-stroke-width)'}
+            for path in [ICON_FILE, *sorted(DEMO_DIR.glob('*.html'))]:
+                text = path.read_text(encoding='utf-8')
+                for found in re.findall(r'stroke-width="([^"]+)"', text):
+                    if found not in allowed:
+                        problems.append(f'{path.name}: 图标线宽 "{found}" 偏离细线 Token {stroke.group(1)}')
+                for found in re.findall(r'stroke-width\s*:\s*([^;}]+)', text):
+                    value = found.strip()
+                    if value not in allowed:
+                        problems.append(f'{path.name}: CSS 图标线宽 {value} 偏离细线 Token {stroke.group(1)}')
     for name in sorted(assets.keys() & examples.keys()):
         if (geometry(assets[name]) != geometry(examples[name]) or
                 any(assets[name].get(attr) != examples[name].get(attr) for attr in visual_attrs)):

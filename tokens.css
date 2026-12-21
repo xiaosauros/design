@@ -117,6 +117,7 @@
   --ui-size-icon-sm: 16px;
   --ui-size-icon-md: 20px;
   --ui-size-icon-lg: 24px;
+  --ui-icon-stroke-width: 1.25;
 
   /* ---------- 字体 ---------- */
   --ui-font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;

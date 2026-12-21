@@ -12,8 +12,8 @@
 .ico{width:var(--ui-size-icon-md);height:var(--ui-size-icon-md);flex:none;}
 .ico-sm{width:var(--ui-size-icon-sm);height:var(--ui-size-icon-sm);flex:none;}
 .spin{width:var(--ui-size-icon-sm);height:var(--ui-size-icon-sm);color:currentColor;animation:spin .8s linear infinite;flex:none;}
-.spin .trk{fill:none;stroke:var(--ui-focus-ring-color);stroke-width:3;}
-.spin .arc{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:42 57;}
+.spin .trk{fill:none;stroke:var(--ui-focus-ring-color);stroke-width:var(--ui-icon-stroke-width);}
+.spin .arc{fill:none;stroke:currentColor;stroke-width:var(--ui-icon-stroke-width);stroke-linecap:round;stroke-dasharray:42 57;}
 @keyframes spin{to{transform:rotate(360deg);}}
 .bgroup{display:inline-flex;background:var(--ui-bg-field);border-radius:var(--ui-radius-md);padding:2px;gap:2px;}
 .bgroup button{height:var(--ui-size-compact);padding:0 var(--ui-space-3);border-radius:var(--ui-radius-sm);font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);}
@@ -81,10 +81,10 @@
   <section class="demo-section">
     <h2>图标按钮</h2>
     <div class="row" style="margin-bottom:var(--ui-space-4);">
-      <button type="button" class="ibtn" aria-label="复制会话"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></svg></button>
-      <button type="button" class="ibtn" aria-label="刷新"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 4v5h-5"/><path d="M19.8 13.7A8 8 0 1 1 18.4 6l2.1 3"/></svg></button>
-      <button type="button" class="ibtn" aria-label="设置"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.81 5.99L10.42 3.04L13.58 3.04L14.19 5.99L16.11 7.10L18.97 6.15L20.55 8.89L18.30 10.89L18.30 13.11L20.55 15.11L18.97 17.85L16.11 16.90L14.19 18.01L13.58 20.96L10.42 20.96L9.81 18.01L7.89 16.90L5.03 17.85L3.45 15.11L5.70 13.11L5.70 10.89L3.45 8.89L5.03 6.15L7.89 7.10Z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
-      <button type="button" class="ibtn" disabled aria-label="下载（不可用）"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 19.5h16"/></svg></button>
+      <button type="button" class="ibtn" aria-label="复制会话"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></svg></button>
+      <button type="button" class="ibtn" aria-label="刷新"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 4v5h-5"/><path d="M19.8 13.7A8 8 0 1 1 18.4 6l2.1 3"/></svg></button>
+      <button type="button" class="ibtn" aria-label="设置"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.81 5.99L10.42 3.04L13.58 3.04L14.19 5.99L16.11 7.10L18.97 6.15L20.55 8.89L18.30 10.89L18.30 13.11L20.55 15.11L18.97 17.85L16.11 16.90L14.19 18.01L13.58 20.96L10.42 20.96L9.81 18.01L7.89 16.90L5.03 17.85L3.45 15.11L5.70 13.11L5.70 10.89L3.45 8.89L5.03 6.15L7.89 7.10Z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+      <button type="button" class="ibtn" disabled aria-label="下载（不可用）"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 19.5h16"/></svg></button>
     </div>
     <div class="bgroup" role="radiogroup" aria-label="视图切换">
       <button type="button" role="radio" aria-checked="true">列表</button>

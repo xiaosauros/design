@@ -113,12 +113,12 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:0;border-rad
       <div class="field">
         <label for="f3">API 地址</label>
         <input id="f3" class="input" type="text" value="http:/example.com" aria-invalid="true" aria-describedby="f3msg">
-        <span id="f3msg" class="fmsg err"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>地址缺少斜杠——应为 https:// 开头，修正后自动重试</span>
+        <span id="f3msg" class="fmsg err"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>地址缺少斜杠——应为 https:// 开头，修正后自动重试</span>
       </div>
       <div class="field">
         <label for="f4">已验证</label>
         <input id="f4" class="input" type="text" value="https://service.example.com" aria-describedby="f4msg">
-        <span id="f4msg" class="fmsg ok"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>连接校验通过</span>
+        <span id="f4msg" class="fmsg ok"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>连接校验通过</span>
       </div>
       <div class="field">
         <label for="f5">工作区 ID（锁定）</label>
@@ -154,7 +154,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:0;border-rad
         <div class="dd">
           <button type="button" class="dd-trigger" id="dd1" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="dd1l dd1v">
             <span class="val" id="dd1v">标准模式（均衡）</span>
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
           </button>
           <div class="dd-panel choice-list" id="dd1p" role="listbox" aria-labelledby="dd1l" hidden>
             <div role="option" tabindex="-1" aria-selected="true">标准模式（均衡）</div>
@@ -193,8 +193,8 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:0;border-rad
         </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:var(--ui-space-3);">
-        <label class="chk"><input type="checkbox" checked><span class="box"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>随系统启动</label>
-        <label class="chk"><input type="checkbox"><span class="box"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>匿名使用统计</label>
+        <label class="chk"><input type="checkbox" checked><span class="box"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>随系统启动</label>
+        <label class="chk"><input type="checkbox"><span class="box"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>匿名使用统计</label>
         <div role="radiogroup" aria-label="主题偏好" style="display:flex;gap:var(--ui-space-4);">
           <label class="rad"><input type="radio" name="pref" checked><span class="rbox"></span>跟随系统</label>
           <label class="rad"><input type="radio" name="pref"><span class="rbox"></span>固定浅色</label>
@@ -209,9 +209,9 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:0;border-rad
       <div class="field">
         <span class="flabel">上下文条数上限</span>
         <div class="stepper">
-          <button type="button" data-step="-1" aria-label="减少"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <button type="button" data-step="-1" aria-label="减少"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
           <output id="stepv" aria-live="polite">10</output>
-          <button type="button" data-step="1" aria-label="增加"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" data-step="1" aria-label="增加"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
         <span class="hint">范围 1–50</span>
       </div>
@@ -226,9 +226,9 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:0;border-rad
     <h2>日期时间</h2>
     <div class="cal" role="group" aria-label="选择日期">
       <div class="cal-head">
-        <button type="button" class="cal-nav" id="prevM" aria-label="上个月"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="cal-nav" id="prevM" aria-label="上个月"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
         <strong id="calTitle" aria-live="polite">2026 年 11 月</strong>
-        <button type="button" class="cal-nav" id="nextM" aria-label="下个月"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+        <button type="button" class="cal-nav" id="nextM" aria-label="下个月"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
       </div>
       <div class="cal-grid" id="calGrid" aria-live="polite"></div>
       <div class="cal-foot"><button type="button" id="calToday">回到今天</button></div>
@@ -238,27 +238,27 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:0;border-rad
   <section class="demo-section">
     <h2>上传</h2>
     <div class="up" id="drop" tabindex="0" role="button" aria-label="上传文件：点击或拖拽到此处">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V5.5"/><path d="M6.5 11 12 5.5l5.5 5.5"/></svg>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V5.5"/><path d="M6.5 11 12 5.5l5.5 5.5"/></svg>
       把文件拖到这里，或点击选择
       <input type="file" id="filein" class="sr-only" tabindex="-1" accept=".md,.txt,.png" multiple>
     </div>
     <div class="uplist" id="uplist">
       <div class="uprow">
-        <span class="thumb"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4.5 17.5 5-5 6 5"/></svg></span>
+        <span class="thumb"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4.5 17.5 5-5 6 5"/></svg></span>
         <span class="name">会议纪要-draft.md</span>
         <span class="bar"><i style="width:64%;"></i></span>
         <button type="button" class="linkbtn">取消</button>
       </div>
       <div class="uprow">
-        <span class="thumb"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7l-4-4z"/><path d="M14 3v4h4"/></svg></span>
+        <span class="thumb"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7l-4-4z"/><path d="M14 3v4h4"/></svg></span>
         <span class="name">需求清单.txt</span>
-        <svg class="ico-sm" style="color:var(--ui-success-text);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>
+        <svg class="ico-sm" style="color:var(--ui-success-text);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>
         <span class="hint">2.1 KB · 已上传</span>
       </div>
       <div class="uprow">
-        <span class="thumb"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7l-4-4z"/><path d="M14 3v4h4"/></svg></span>
+        <span class="thumb"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7l-4-4z"/><path d="M14 3v4h4"/></svg></span>
         <span class="name">架构图-final.psd</span>
-        <svg class="ico-sm" style="color:var(--ui-danger-text);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>
+        <svg class="ico-sm" style="color:var(--ui-danger-text);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>
         <span class="hint" style="color:var(--ui-danger-text);">格式不支持——改用 .png</span>
         <button type="button" class="linkbtn">重试</button>
       </div>
@@ -343,7 +343,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:0;border-rad
   var drop=document.getElementById('drop'),fin=document.getElementById('filein');
   function fakeUpload(name){
     var row=document.createElement('div');row.className='uprow';
-    row.innerHTML='<span class="thumb"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7l-4-4z"/><path d="M14 3v4h4"/></svg></span><span class="name"></span><span class="bar"><i style="width:0%;"></i></span><button type="button" class="linkbtn">取消</button>';
+    row.innerHTML='<span class="thumb"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7l-4-4z"/><path d="M14 3v4h4"/></svg></span><span class="name"></span><span class="bar"><i style="width:0%;"></i></span><button type="button" class="linkbtn">取消</button>';
     row.querySelector('.name').textContent=name;
     document.getElementById('uplist').prepend(row);
     var fill=row.querySelector('.bar i'),p=0,btn=row.querySelector('.linkbtn');

@@ -46,8 +46,8 @@
 .btn .spin{color:currentColor;}
 .spin.sm{width:16px;height:16px;}
 .spin.lg{width:24px;height:24px;}
-.spin .trk{fill:none;stroke:var(--ui-focus-ring-color);stroke-width:3;}
-.spin .arc{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:42 57;}
+.spin .trk{fill:none;stroke:var(--ui-focus-ring-color);stroke-width:var(--ui-icon-stroke-width);}
+.spin .arc{fill:none;stroke:currentColor;stroke-width:var(--ui-icon-stroke-width);stroke-linecap:round;stroke-dasharray:42 57;}
 @keyframes spin{to{transform:rotate(360deg);}}
 .spinrow{display:flex;align-items:center;gap:var(--ui-space-3);font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);}
 .pagebusy{display:flex;flex-direction:column;align-items:center;gap:var(--ui-space-3);background:var(--ui-bg-canvas);border-radius:var(--ui-radius-md);padding:var(--ui-space-6);font-size:var(--ui-fs-sm);color:var(--ui-text-secondary);}
@@ -76,14 +76,14 @@
     </div>
     <div class="static-toasts" role="list" aria-label="Toast 常驻实例">
       <div class="toast ok" role="listitem">
-        <svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>
+        <svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>
         <div><strong>周报已导出</strong><span>Markdown 文件在「任务 → 导出记录」里</span></div>
-        <button type="button" class="x" aria-label="关闭通知"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button type="button" class="x" aria-label="关闭通知"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="toast err" role="listitem">
-        <svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>
+        <svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>
         <div><strong>发送失败</strong><span>网络中断——点击重试或检查连接</span></div>
-        <button type="button" class="x" aria-label="关闭通知"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button type="button" class="x" aria-label="关闭通知"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
     </div>
   </section>
@@ -106,19 +106,19 @@
     <h2>提示条</h2>
     <div class="alerts">
       <div class="alert ok">
-        <svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>
+        <svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>
         <span><strong>已保存。</strong>设置将在下一个新会话生效。</span>
-        <button type="button" class="x" aria-label="关闭提示"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button type="button" class="x" aria-label="关闭提示"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="alert warn">
-        <svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5 21 19.5H3L12 4.5z"/><path d="M12 10v4"/><path d="M12 16.75v.01"/></svg>
+        <svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5 21 19.5H3L12 4.5z"/><path d="M12 10v4"/><path d="M12 16.75v.01"/></svg>
         <span><strong>会话接近上下文上限。</strong>建议先归档旧消息，否则最早的内容会被截断。</span>
-        <button type="button" class="x" aria-label="关闭提示"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button type="button" class="x" aria-label="关闭提示"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="alert err">
-        <svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>
+        <svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>
         <span><strong>API 地址无效。</strong>地址应以 https:// 开头，修正后会自动重新校验。</span>
-        <button type="button" class="x" aria-label="关闭提示"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button type="button" class="x" aria-label="关闭提示"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
     </div>
   </section>
@@ -141,13 +141,13 @@
 
 <script>
 (function(){
-  var ICON_OK='<svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>';
-  var ICON_ERR='<svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>';
+  var ICON_OK='<svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>';
+  var ICON_ERR='<svg class="ico t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>';
   function toast(kind,title,desc){
     var box=document.getElementById('toasts');
     var t=document.createElement('div');
     t.className='toast '+kind;t.setAttribute('role','status');
-    t.innerHTML=(kind==='ok'?ICON_OK:ICON_ERR)+'<div><strong></strong><span></span></div><button type="button" class="x" aria-label="关闭通知"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    t.innerHTML=(kind==='ok'?ICON_OK:ICON_ERR)+'<div><strong></strong><span></span></div><button type="button" class="x" aria-label="关闭通知"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
     t.querySelector('strong').textContent=title;
     t.querySelector('span').textContent=desc;
     function kill(){if(t.parentNode)t.parentNode.removeChild(t);}

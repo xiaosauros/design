@@ -99,16 +99,16 @@
           <div class="member">
             <input class="input" type="text" value="lin@team.example" aria-label="成员邮箱">
             <input class="input" type="text" value="管理员" aria-label="角色" style="max-width:120px;">
-            <button type="button" class="ibtn ibtn-compact" aria-label="移除成员 lin@team.example"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/><path d="M7 7l1 13h8l1-13"/><path d="M10 11v5M14 11v5"/></svg></button>
+            <button type="button" class="ibtn ibtn-compact" aria-label="移除成员 lin@team.example"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/><path d="M7 7l1 13h8l1-13"/><path d="M10 11v5M14 11v5"/></svg></button>
           </div>
           <div class="member">
             <input class="input" type="text" value="wei#team.example" aria-label="成员邮箱" aria-invalid="true" aria-describedby="mailmsg">
             <input class="input" type="text" value="成员" aria-label="角色" style="max-width:120px;">
-            <button type="button" class="ibtn ibtn-compact" aria-label="移除成员 wei#team.example"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/><path d="M7 7l1 13h8l1-13"/><path d="M10 11v5M14 11v5"/></svg></button>
+            <button type="button" class="ibtn ibtn-compact" aria-label="移除成员 wei#team.example"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/><path d="M7 7l1 13h8l1-13"/><path d="M10 11v5M14 11v5"/></svg></button>
           </div>
         </div>
         <span class="fmsg" id="mailmsg">wei#team.example 不是有效邮箱——应包含 @，例如 wei@team.example</span>
-        <button type="button" class="addrow" id="addmember"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>添加成员</button>
+        <button type="button" class="addrow" id="addmember"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>添加成员</button>
       </div>
 
       <div class="fgroup">
@@ -150,7 +150,7 @@
   });
   document.getElementById('addmember').addEventListener('click',function(){
     var row=document.createElement('div');row.className='member';
-    row.innerHTML='<input class="input" type="text" placeholder="name@team.example" aria-label="成员邮箱"><input class="input" type="text" value="成员" aria-label="角色" style="max-width:120px;"><button type="button" class="ibtn ibtn-compact" aria-label="移除成员"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/><path d="M7 7l1 13h8l1-13"/><path d="M10 11v5M14 11v5"/></svg></button>';
+    row.innerHTML='<input class="input" type="text" placeholder="name@team.example" aria-label="成员邮箱"><input class="input" type="text" value="成员" aria-label="角色" style="max-width:120px;"><button type="button" class="ibtn ibtn-compact" aria-label="移除成员"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--ui-icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/><path d="M7 7l1 13h8l1-13"/><path d="M10 11v5M14 11v5"/></svg></button>';
     row.querySelector('.ibtn').addEventListener('click',function(){row.remove();});
     document.getElementById('members').appendChild(row);
     row.querySelector('input').focus();

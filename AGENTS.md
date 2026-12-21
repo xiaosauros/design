@@ -18,7 +18,7 @@
 
 ### 2.2 开发中
 
-按 [04-components.md](./04-components.md) 消费组件及状态，按 [06-export.md](./06-export.md) 登记新取值，再同步示例。遇到失败、返工或规则缺口时对照采用方经验索引，记录适用机制与复验结果。
+按 [04-components.md](./04-components.md) 消费组件、状态及细线图标（`--ui-icon-stroke-width`），按 [06-export.md](./06-export.md) 登记新取值，再同步示例。遇到失败、返工或规则缺口时对照采用方经验索引，记录适用机制与复验结果。
 
 ### 2.3 开发后
 

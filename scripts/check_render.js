@@ -364,6 +364,24 @@
         ')：.ico 页级基类缺失或未给固定尺寸——补 width/height:var(--icon-*)，无尺寸 svg 不得进 flex 行');
   });
 
+  const iconStrokeWidth = Number(getComputedStyle(document.documentElement).getPropertyValue('--ui-icon-stroke-width'));
+  let checkedIcons = 0;
+  const invalidIcons = [];
+  document.querySelectorAll('svg[viewBox="0 0 24 24"], svg.spin').forEach(svg => {
+    const shapes = [...svg.querySelectorAll('path, circle, rect, line, polyline, polygon, ellipse')];
+    if (!shapes.length && svg.querySelector('use')) return;
+    checkedIcons++;
+    const ring = svg.matches('.spin');
+    const outlines = ring ? shapes.filter(shape => getComputedStyle(shape).stroke !== 'none') : shapes;
+    const consistent = iconStrokeWidth > 0 && outlines.length > 0 && outlines.every(shape => {
+      const style = getComputedStyle(shape);
+      return style.stroke !== 'none' && style.fill === 'none' && parseFloat(style.strokeWidth) === iconStrokeWidth &&
+        (ring || (style.strokeLinecap === 'round' && style.strokeLinejoin === 'round'));
+    });
+    if (!consistent) invalidIcons.push(svg.getAttribute('class') || svg.parentElement.getAttribute('aria-label') || 'svg');
+  });
+  if (checkedIcons) say(invalidIcons.length === 0, `细线图标轮廓一致（${checkedIcons} 个）`, invalidIcons.join('、'));
+
   // 16 单行控件内容溢出：输入框与自绘触发器内容必须单行且被控件高度容纳——内容换行或
   //    垂直溢出（scrollHeight 超出 clientHeight）即违规。常见根因：值容器缺
   //    nowrap + min-width:0 + ellipsis，或无尺寸图标挤占文本空间（见第 15 项）。
